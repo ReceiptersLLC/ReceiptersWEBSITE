@@ -1,0 +1,68 @@
+# OWASP ZAP baseline scan of the live sites.
+#
+# The baseline scan only spiders the site and checks the responses (passive scan). It does not
+# attack the site or submit forms, so it is safe to run against production.
+# Run it from the Actions tab ("ZAP security scan" > "Run workflow"); it also runs every Monday.
+# Each run uploads an HTML, Markdown and JSON report per site, and puts a summary on the run page.
+name: ZAP security scan
+
+on:
+  workflow_dispatch:
+    inputs:
+      site:
+        description: Which site to scan
+        type: choice
+        default: both
+        options: [both, getstateproof.com, receipters.com]
+  schedule:
+    - cron: '17 6 * * 1' # Mondays 06:17 UTC
+
+permissions:
+  contents: read
+
+concurrency:
+  group: zap-baseline
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    name: Scan ${{ matrix.site }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        site: [getstateproof.com, receipters.com]
+    steps:
+      - name: Check this site was chosen
+        id: pick
+        run: |
+          choice="${{ github.event.inputs.site || 'both' }}"
+          if [ "$choice" = "both" ] || [ "$choice" = "${{ matrix.site }}" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Prepare the workspace
+        if: steps.pick.outputs.run == 'true'
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+
+      - name: ZAP baseline scan
+        if: steps.pick.outputs.run == 'true'
+        uses: zaproxy/action-baseline@de8ad967d3548d44ef623df22cf95c3b0baf8b25 # v0.15.0
+        with:
+          target: https://${{ matrix.site }}
+          # -a: include alpha passive rules; -j: also use the AJAX spider for pages built in the browser;
+          # -m 5: spider for up to 5 minutes.
+          cmd_options: '-a -j -m 5'
+          allow_issue_writing: false
+          fail_action: false
+          artifact_name: zap-report-${{ matrix.site }}
+
+      - name: Add the report to the run summary
+        if: always() && steps.pick.outputs.run == 'true'
+        run: |
+          {
+            echo "## ZAP baseline scan: ${{ matrix.site }}"
+            echo
+            if [ -f report_md.md ]; then cat report_md.md; else echo "No report was produced. Open the scan step's log for details."; fi
+          } >> "$GITHUB_STEP_SUMMARY"
