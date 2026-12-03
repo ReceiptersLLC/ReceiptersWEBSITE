@@ -41,6 +41,8 @@ export async function middleware(request: NextRequest) {
     if (pathname === '/states' || /^\/states\/[a-z-]+$/.test(pathname)) return NextResponse.rewrite(new URL(`/stateproof${pathname}`, request.url))
     // Static files for the page (icon) are allowed; every other address goes to the landing page.
     if (pathname.startsWith('/stateproof/') && /\.[a-z0-9]+$/i.test(pathname)) return NextResponse.next()
+    // Security contact file (RFC 9116), shared by both sites.
+    if (pathname === '/.well-known/security.txt') return NextResponse.next()
     return NextResponse.redirect(`https://${host}/`, 308)
   }
 

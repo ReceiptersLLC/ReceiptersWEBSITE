@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Shield, FileText, Cookie, BadgeCheck, UserX } from 'lucide-react';
+import { Shield, FileText, Cookie, BadgeCheck, Lock, UserX } from 'lucide-react';
 import LegalLayout from '@/components/legal/LegalLayout';
 
 const docs = [
@@ -9,6 +9,7 @@ const docs = [
   { href: '/terms-and-conditions', Icon: FileText, title: 'Terms and Conditions', text: 'The rules for using Receipters, subscriptions, liability and termination.' },
   { href: '/cookie-policy', Icon: Cookie, title: 'Cookie Policy', text: 'Every cookie and stored value on this site, with your choices.' },
   { href: '/compliance', Icon: BadgeCheck, title: 'Compliance', text: 'Tax data on receipts, security measures and your data rights.' },
+  { href: '/security', Icon: Lock, title: 'Security', text: 'How we protect your data, and how to report a security problem.' },
   { href: '/delete-account', Icon: UserX, title: 'Delete account', text: 'Ask us to delete your account and personal data.' },
 ];
 

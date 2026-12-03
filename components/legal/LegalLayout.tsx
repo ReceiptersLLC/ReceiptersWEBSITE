@@ -11,6 +11,7 @@ export const legalDocuments = [
   { href: '/terms-and-conditions', key: 'legal.nav.terms' },
   { href: '/cookie-policy', key: 'legal.nav.cookies' },
   { href: '/compliance', key: 'legal.nav.compliance' },
+  { href: '/security', key: 'legal.nav.security' },
   { href: '/delete-account', key: 'legal.nav.delete' },
 ];
 
