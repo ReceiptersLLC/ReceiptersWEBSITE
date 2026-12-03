@@ -9,8 +9,19 @@ import { sw } from './content.sw';
 import { fr } from './content.fr';
 import { es } from './content.es';
 import { de } from './content.de';
+import { usEn } from './content.us.en';
+import { usEs } from './content.us.es';
+import { usFr } from './content.us.fr';
+import { usDe } from './content.us.de';
+import { useRegion } from '@/components/RegionProvider';
 
-const DOCS: Record<string, PolicyDoc> = { en, sw, fr, es, de };
+// Each country version has its own policy: the Africa version is Receipters Technologies Limited
+// (Kenya, Data Protection Act 2019); the US version is Receipters LLC.
+const DOCS = {
+  ke: { en, sw, fr, es, de } as Record<string, PolicyDoc>,
+  us: { en: usEn, es: usEs, fr: usFr, de: usDe } as Record<string, PolicyDoc>,
+};
+const FALLBACK = { ke: en, us: usEn };
 
 const linkClass = 'font-semibold text-primary underline underline-offset-4';
 
@@ -38,7 +49,8 @@ function linkify(text: string): ReactNode[] {
 export default function Page() {
   const { t, i18n } = useTranslation('common');
   const lang = (i18n.resolvedLanguage || i18n.language || 'en').slice(0, 2);
-  const doc = DOCS[lang] ?? en;
+  const { region } = useRegion();
+  const doc = DOCS[region][lang] ?? FALLBACK[region];
 
   return (
     <LegalLayout
