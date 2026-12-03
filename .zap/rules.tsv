@@ -1,0 +1,6 @@
+10049	IGNORE	(Storable and Cacheable Content: informational; static files are meant to be cached)
+10050	IGNORE	(Retrieved from Cache: informational; responses come from the AWS CDN)
+10094	IGNORE	(Base64 Disclosure: Next.js build IDs and data in pages, not secrets)
+10111	IGNORE	(Authentication Request Identified: informational; the login page exists by design)
+90004	IGNORE	(Cross-Origin-Embedder-Policy: would block normal images and links; not used)
+90005	IGNORE	(Sec-Fetch-Dest: a header browsers send, not one the site sets)

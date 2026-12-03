@@ -139,7 +139,7 @@ export default function SignupPage() {
             </div>
           </div>
 
-          <form className="space-y-6" onSubmit={handleSignup}>
+          <form method="post" className="space-y-6" onSubmit={handleSignup}>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <TextInput name="firstName" label={t('signup.firstName')} value={firstName} onTextChange={setFirstName} required />
               <TextInput name="middleName" label={t('signup.middleName')} value={middleName} onTextChange={setMiddleName} />

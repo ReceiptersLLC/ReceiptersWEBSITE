@@ -1,0 +1,14 @@
+# Response headers that AWS Amplify adds to every file it serves, including the static
+# files (/_next/static, robots.txt, sitemap.xml) that never reach the Next.js server and so
+# don't get the headers set in next.config.ts. Found missing by the ZAP scan.
+customHeaders:
+  - pattern: '**'
+    headers:
+      - key: Strict-Transport-Security
+        value: max-age=63072000; includeSubDomains
+      - key: X-Content-Type-Options
+        value: nosniff
+      - key: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - key: Permissions-Policy
+        value: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=(), interest-cohort=()

@@ -54,6 +54,8 @@ jobs:
           # -a: include alpha passive rules; -j: also use the AJAX spider for pages built in the browser;
           # -m 5: spider for up to 5 minutes.
           cmd_options: '-a -j -m 5'
+          # Informational alerts that don't apply to these sites, each with its reason.
+          rules_file_name: .zap/rules.tsv
           allow_issue_writing: false
           fail_action: false
           artifact_name: zap-report-${{ matrix.site }}

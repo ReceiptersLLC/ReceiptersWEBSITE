@@ -101,7 +101,7 @@ function RequestDemo() {
               <p className="border border-signal/40 bg-signal/10 px-4 py-3 text-[15px] text-ink">{t('demo.sent')}</p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="grid gap-4 p-5 sm:grid-cols-2 sm:p-6">
+            <form method="post" onSubmit={handleSubmit} className="grid gap-4 p-5 sm:grid-cols-2 sm:p-6">
               <Field label={t('demo.interest')} wide>
                 <select value={interest} onChange={(e) => setInterest(e.target.value)} className={inputClass}>
                   <option value="">{t('demo.productUnsure')}</option>

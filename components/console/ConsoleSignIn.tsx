@@ -100,7 +100,7 @@ export default function ConsoleSignIn() {
           )}
 
           {mode === 'setup' && (
-            <form onSubmit={savePassword} noValidate>
+            <form method="post" onSubmit={savePassword} noValidate>
               <h2 className="font-serif text-3xl font-medium tracking-tight">Create your password</h2>
               <p className="mt-3 text-[15px] leading-relaxed text-muted">
                 Choose a password of at least 12 characters. From now on you sign in with your email and this password.
@@ -116,7 +116,7 @@ export default function ConsoleSignIn() {
           )}
 
           {mode === 'password' && (
-            <form onSubmit={signIn} noValidate>
+            <form method="post" onSubmit={signIn} noValidate>
               <h2 className="font-serif text-3xl font-medium tracking-tight">Sign in</h2>
               <p className="mt-3 text-[15px] leading-relaxed text-muted">Sign in with the owner email and your password.</p>
               <label htmlFor="owner-email" className="mt-8 block text-[15px] font-semibold">Owner email</label>

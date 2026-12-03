@@ -388,7 +388,7 @@ function Waitlist({ t, lang }: { t: (typeof copy)["en"]; lang: Lang }) {
             {t.formSent}
           </p>
         ) : (
-          <form className="sp-form" onSubmit={submit}>
+          <form method="post" className="sp-form" onSubmit={submit}>
             <label className="sp-field">
               <span>{t.formName}</span>
               <input required maxLength={120} value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
