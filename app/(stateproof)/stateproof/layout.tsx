@@ -1,6 +1,7 @@
 import "@fontsource-variable/public-sans";
 import "./stateproof.css";
 import type { Metadata, Viewport } from "next";
+import { connection } from "next/server";
 
 const DESCRIPTION =
   "StateProof AI adds up your Shopify, Amazon and own-store sales state by state, forecasts when you'll cross each state's sales tax limit, sorts your receipts and gets your books ready for tax time and audits.";
@@ -38,6 +39,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#0c2a20" };
 
-export default function StateProofLayout({ children }: { children: React.ReactNode }) {
+// Pages render per request so each one gets a fresh Content Security Policy nonce (see middleware.ts).
+export default async function StateProofLayout({ children }: { children: React.ReactNode }) {
+  await connection();
   return children;
 }

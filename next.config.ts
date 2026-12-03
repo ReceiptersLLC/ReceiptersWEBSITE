@@ -32,41 +32,21 @@ const nextConfig: NextConfig = {
         ],
       },
       // receipters.com: only our own pages may frame it; links such as the WhatsApp chat may open new windows.
+      // The Content Security Policy for both sites is set per request in middleware.ts, with a nonce.
       {
         source: '/:path*',
         missing: [{ type: 'host', value: '(www\\.)?getstateproof\\.com' }],
         headers: [
           { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
-          { key: 'Content-Security-Policy', value: "frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests" },
           { key: 'Cross-Origin-Opener-Policy', value: 'same-origin-allow-popups' },
         ],
       },
-      // getstateproof.com loads nothing from other sites, so it gets a full Content Security Policy.
-      // See the Security section of its cookie notice.
+      // getstateproof.com may not be framed at all.
       {
         source: '/:path*',
         has: [{ type: 'host', value: '(www\\.)?getstateproof\\.com' }],
         headers: [
           { key: 'X-Frame-Options', value: 'DENY' },
-          {
-            key: 'Content-Security-Policy',
-            value: [
-              "default-src 'self'",
-              "script-src 'self' 'unsafe-inline'",
-              "style-src 'self' 'unsafe-inline'",
-              "img-src 'self' data: blob:",
-              "font-src 'self' data:",
-              "connect-src 'self'",
-              "manifest-src 'self'",
-              "worker-src 'self'",
-              "frame-src 'none'",
-              "frame-ancestors 'none'",
-              "base-uri 'self'",
-              "form-action 'self'",
-              "object-src 'none'",
-              'upgrade-insecure-requests',
-            ].join('; '),
-          },
           { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
         ],
       },

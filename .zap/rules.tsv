@@ -4,3 +4,4 @@
 10111	IGNORE	(Authentication Request Identified: informational; the login page exists by design)
 90004	IGNORE	(Cross-Origin-Embedder-Policy: would block normal images and links; not used)
 90005	IGNORE	(Sec-Fetch-Dest: a header browsers send, not one the site sets)
+10202	IGNORE	(Absence of Anti-CSRF Tokens: forms post with fetch to our own APIs, and middleware.ts rejects any cross-site write by Origin and Sec-Fetch-Site)
