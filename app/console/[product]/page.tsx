@@ -188,7 +188,7 @@ export default function ProductConsole() {
       </dl>
 
       {inviting && (
-        <form onSubmit={submit} noValidate className="mt-6 border border-line bg-white p-6">
+        <form method="post" onSubmit={submit} noValidate className="mt-6 border border-line bg-white p-6">
           <h2 className="font-serif text-xl font-medium">Invite an admin to {product.name}</h2>
           <div className="mt-5 grid gap-4 md:grid-cols-4">
             <div>

@@ -31,9 +31,9 @@ export default function CTASection() {
               {t("landing.cta.button", "Get Started Today")}
             </span>
             <div className="size-6 sm:size-8 rounded-full bg-white flex items-center justify-center flex-shrink-0">
-              <span className="material-symbols-rounded text-blue-800 text-sm sm:text-base">
-                arrow_forward
-              </span>
+              <svg viewBox="0 0 24 24" className="size-4 sm:size-5 text-blue-800" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
             </div>
           </div>
         </Button>

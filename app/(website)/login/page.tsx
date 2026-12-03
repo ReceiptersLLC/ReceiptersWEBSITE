@@ -154,7 +154,7 @@ export default function LoginPage() {
             </div>
           </div>
 
-          <form className="space-y-6" onSubmit={handleLogin}>
+          <form method="post" className="space-y-6" onSubmit={handleLogin}>
             <div className="space-y-4">
               <TextInput
                 name="email"

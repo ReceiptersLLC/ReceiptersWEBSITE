@@ -233,7 +233,7 @@ export default function Page() {
               </div>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-4 p-5">
+            <form method="post" onSubmit={handleSubmit} className="space-y-4 p-5">
               <Field label={t('support.form.name')}>
                 <input type="text" value={name} onChange={(e) => setName(e.target.value)} required autoComplete="name" className={inputClass} />
               </Field>

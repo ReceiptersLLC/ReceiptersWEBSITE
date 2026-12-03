@@ -52,7 +52,7 @@ export default function DeleteAccount() {
       subtitle="Ask us to delete your Receipters account and the personal data tied to it."
     >
       <div className="grid gap-10 lg:grid-cols-5">
-        <form onSubmit={submit} noValidate className="space-y-5 lg:col-span-3">
+        <form method="post" onSubmit={submit} noValidate className="space-y-5 lg:col-span-3">
           <div>
             <label htmlFor="del-name" className="mb-2 block text-[15px] font-semibold">Full name</label>
             <input id="del-name" className={field} value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
