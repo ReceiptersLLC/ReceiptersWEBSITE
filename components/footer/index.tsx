@@ -169,6 +169,7 @@ const legalLinks = [
   { nameKey: "footer.legalLinks.termsAndConditions", url: "/terms-and-conditions" },
   { nameKey: "legal.nav.cookies", url: "/cookie-policy" },
   { nameKey: "legal.nav.compliance", url: "/compliance" },
+  { nameKey: "legal.nav.security", url: "/security" },
   { nameKey: "legal.nav.hub", url: "/legal" },
   { nameKey: "footer.deleteAccount", url: "/delete-account" },
 ];

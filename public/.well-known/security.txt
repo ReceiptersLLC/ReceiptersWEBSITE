@@ -1,0 +1,7 @@
+# Security contact for receipters.com and getstateproof.com (RFC 9116).
+# How we handle reports: https://receipters.com/security#report
+Contact: mailto:support@receipters.com
+Expires: 2027-12-03T00:00:00.000Z
+Policy: https://receipters.com/security#report
+Preferred-Languages: en, sw, es
+Canonical: https://receipters.com/.well-known/security.txt
