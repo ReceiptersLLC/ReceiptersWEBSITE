@@ -2,6 +2,8 @@
 
 import { useState, type FormEvent } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowLeft } from 'lucide-react';
 import { useRouter, useSearchParams } from 'next/navigation';
 
 type Mode = 'password' | 'link-sent' | 'setup';
@@ -84,7 +86,14 @@ export default function ConsoleSignIn() {
         <p className="text-sm text-white/70">Restricted to Receipters owners.</p>
       </div>
 
-      <div className="flex items-center justify-center px-6 py-16">
+      <div className="relative flex items-center justify-center px-6 pb-16 pt-24 lg:py-16">
+        <Link
+          href="/"
+          className="absolute left-6 top-6 inline-flex items-center gap-2 border-2 border-primary bg-white px-4 py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:left-8 sm:top-8"
+        >
+          <ArrowLeft className="size-4" strokeWidth={2.25} aria-hidden="true" />
+          Back to website
+        </Link>
         <div className="w-full max-w-sm">
           {mode === 'link-sent' && (
             <>
