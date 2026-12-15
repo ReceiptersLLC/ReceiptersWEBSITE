@@ -1,7 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowRight, Boxes, ExternalLink } from 'lucide-react';
+import { ArrowRight, ExternalLink } from 'lucide-react';
+import ProductLogo from '@/components/console/ProductLogo';
 import { useConsole } from '@/components/console/ConsoleProvider';
 import { consoleProducts, timeAgo } from '@/lib/console/data';
 
@@ -29,9 +30,7 @@ export default function ConsoleHome() {
           const body = (
             <>
               <div className="flex min-w-0 items-center gap-4 lg:w-[34%]">
-                <span className="flex size-11 shrink-0 items-center justify-center bg-primary text-white">
-                  <Boxes className="size-5" strokeWidth={1.5} aria-hidden="true" />
-                </span>
+                <ProductLogo product={p} />
                 <div className="min-w-0">
                   <h2 className="font-serif text-xl font-medium leading-tight tracking-tight">{p.name}</h2>
                   <p className="mt-0.5 text-sm text-muted">
