@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 import Button from '@/components/Button';
 import TextInput from '@/components/TextInput';
+import { authErrorMessage } from '@/lib/authErrors';
 import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
 
@@ -43,7 +44,7 @@ export default function SignupPage() {
       if (process.env.NODE_ENV === 'development') {
         console.warn('Signup failed:', err);
       }
-      const message = err instanceof Error ? err.message : t('signup.toast.failed');
+      const message = authErrorMessage(err, t('signup.toast.failed'));
       toast.error(message);
     } finally {
       setLoading(false);
@@ -59,7 +60,7 @@ export default function SignupPage() {
       router.push('/login/verify');
     } catch (err: unknown) {
       const errorObj = err as { message?: string };
-      toast.error(errorObj.message || t('signup.toast.googleFailed'));
+      toast.error(authErrorMessage(errorObj, t('signup.toast.googleFailed')));
     } finally {
       setOauthLoading((prev) => ({ ...prev, google: false }));
     }
