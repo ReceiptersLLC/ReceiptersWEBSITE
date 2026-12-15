@@ -31,21 +31,32 @@ body {
     letter-spacing: -0.015em;
 }
 
-/* Square corners site-wide. Circles (avatars, spinners) keep rounded-full;
-   pill-shaped buttons and links are squared like everything else. */
-[class*="rounded"]:not([class*="rounded-full"]),
-button[class*="rounded-full"],
-a[class*="rounded-full"],
-input,
-select,
-textarea {
-    border-radius: 0 !important;
+/* Round corners across the whole site. Elements that set their own radius (rounded-*) keep it.
+   Boxes drawn with a full border, buttons and form fields that set none get a soft default radius,
+   so cards, buttons and fields designed square read as round too. rounded-none opts out. */
+:where([class~="border"], [class~="border-2"]):not([class*="rounded"]) {
+    border-radius: 0.75rem;
 }
-
-/* The owners console is the one exception: its cards, buttons and fields have round corners. */
-.console-rounded [class*="rounded-xl"] { border-radius: 0.75rem !important; }
-.console-rounded [class*="rounded-lg"] { border-radius: 0.5rem !important; }
-.console-rounded [class*="rounded-md"] { border-radius: 0.375rem !important; }
+:where(button, input, select, textarea, a[class*="bg-primary"], a[class*="bg-ink"], a[class*="bg-white"][class*="px-"]):not([class*="rounded"]) {
+    border-radius: 0.5rem;
+}
+/* Grids of cells inside one bordered frame: clip the cells to the frame's round corners. Grids drawn
+   as a top-left frame plus right/bottom cell borders get an inset ring for the outer right and bottom edges. */
+:where([class~="border"][class*="grid"], [class~="border"][class*="gap-px"]):not([class*="rounded"]) {
+    overflow: hidden;
+}
+:where([class*="grid"][class~="border-l"][class~="border-t"]):not([class*="rounded"]) {
+    border-radius: 0.75rem;
+    overflow: hidden;
+}
+:where([class*="grid"][class~="border-l"][class~="border-t"][class~="border-line"]):not([class*="rounded"]) {
+    outline: 1px solid #D9DEEA;
+    outline-offset: -1px;
+}
+:where([class*="grid"][class~="border-l"][class~="border-t"][class~="border-white/15"]):not([class*="rounded"]) {
+    outline: 1px solid rgb(255 255 255 / 0.15);
+    outline-offset: -1px;
+}
 
 :focus-visible {
     outline: 2px solid #2E388F;
