@@ -21,31 +21,42 @@ export type ConsoleProduct = {
   name: string;
   category: string;
   description: string;
+  /** Path of the product's logo under /public; products without one show their initials. */
+  logo?: string;
   /** Set when the product already has its own owners/admin console. The console links out to it. */
   externalConsoleUrl?: string;
 };
 
 export const consoleProducts: ConsoleProduct[] = [
-  { slug: 'receipters-app', name: 'Receipters App', category: 'Receipts', description: 'Merchant and customer receipt app.' },
+  { slug: 'receipters-app', name: 'Receipters App', category: 'Receipts', description: 'Merchant and customer receipt app.', logo: '/img/logo.svg' },
   {
     slug: 'bodapos',
     name: 'BodaPOS',
     category: 'Point of sale',
     description: 'Point of sale for retail and wholesale.',
+    logo: '/img/products/bodapos.svg',
     externalConsoleUrl: 'https://www.bodapos.com/owner',
   },
   { slug: 'linearpos', name: 'LinearPOS', category: 'Point of sale', description: 'Point of sale for fast-moving counters.' },
-  { slug: 'chomapos', name: 'ChomaPOS', category: 'Point of sale', description: 'Point of sale for food and hospitality.' },
+  { slug: 'chomapos', name: 'ChomaPOS', category: 'Point of sale', description: 'Point of sale for food and hospitality.', logo: '/img/products/chomapos.svg' },
   {
     slug: 'chomapos-plus',
     name: 'ChomaPOS Plus',
     category: 'Point of sale',
     description: 'The Plus edition of ChomaPOS.',
+    logo: '/img/products/chomapos-plus.svg',
     externalConsoleUrl: 'https://plus-owner.chomapos.com/',
   },
-  { slug: 'nairopos', name: 'NairoPOS', category: 'Point of sale', description: 'Point of sale for multi-branch retail.' },
-  { slug: 'fursapay', name: 'FursaPay', category: 'Payments', description: 'Payments linked to digital receipts.' },
-  { slug: 'shahidibox', name: 'ShahidiBox', category: 'Receipt vault', description: 'Keeps signed eTIMS receipts from the till.' },
+  { slug: 'nairopos', name: 'NairoPOS', category: 'Point of sale', description: 'Point of sale for multi-branch retail.', logo: '/img/products/nairopos.svg' },
+  { slug: 'fursapay', name: 'FursaPay', category: 'Payments', description: 'Payments linked to digital receipts.', logo: '/img/products/fursapay.svg' },
+  { slug: 'shahidibox', name: 'ShahidiBox', category: 'Receipt vault', description: 'Keeps signed eTIMS receipts from the till.', logo: '/img/products/shahidibox.png' },
+  {
+    slug: 'bodacop',
+    name: 'BodaCop',
+    category: 'Access control',
+    description: 'Self-identification at the entrances of protected premises.',
+    logo: '/img/products/bodacop.svg',
+  },
 ];
 
 const prefix: Record<string, string> = {
@@ -57,6 +68,7 @@ const prefix: Record<string, string> = {
   nairopos: 'NP',
   fursapay: 'FP',
   shahidibox: 'SB',
+  bodacop: 'BC',
 };
 
 const people: Array<[string, string, 'Owner' | 'Admin', AccountStatus, number | null]> = [

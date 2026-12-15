@@ -3,11 +3,15 @@
 import type { ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
+import { ExternalLink } from 'lucide-react';
+import ProductLogo from '@/components/console/ProductLogo';
+import { consoleProducts } from '@/lib/console/data';
 
 /** Frame for every signed-in console page. The console is its own space, so it carries no marketing navigation. */
 export default function ConsoleShell({ owner, children }: { owner: string; children: ReactNode }) {
   const router = useRouter();
+  const pathname = usePathname();
 
   const signOut = async () => {
     await fetch('/api/console/logout', { method: 'POST' });
@@ -41,7 +45,40 @@ export default function ConsoleShell({ owner, children }: { owner: string; child
         </p>
       </div>
 
-      <main className="mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:py-14">{children}</main>
+      <div className="mx-auto flex max-w-7xl gap-10 px-5 py-10 sm:px-8 lg:py-14">
+        <nav aria-label="Products" className="hidden w-56 shrink-0 lg:block">
+          <Link
+            href="/console"
+            className={`block border-b-2 pb-3 font-serif text-2xl font-medium tracking-tight ${pathname === '/console' ? 'border-primary text-ink' : 'border-line text-ink hover:border-primary'}`}
+          >
+            Products
+          </Link>
+          <ul className="m-0 mt-2 list-none p-0">
+            {consoleProducts.map((p) => {
+              const href = p.externalConsoleUrl ?? `/console/${p.slug}`;
+              const active = pathname === `/console/${p.slug}`;
+              const cls = `flex items-center gap-3 border-b border-line py-2.5 text-[15px] font-semibold transition-colors ${active ? 'text-primary' : 'text-ink hover:text-primary'}`;
+              const inner = (
+                <>
+                  <ProductLogo product={p} size={30} />
+                  <span className={`min-w-0 flex-1 truncate ${active ? 'underline decoration-2 underline-offset-4' : ''}`}>{p.name}</span>
+                  {p.externalConsoleUrl && <ExternalLink className="size-3.5 text-muted" aria-label="Opens in a new tab" />}
+                </>
+              );
+              return (
+                <li key={p.slug}>
+                  {p.externalConsoleUrl ? (
+                    <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>{inner}</a>
+                  ) : (
+                    <Link href={href} aria-current={active ? 'page' : undefined} className={cls}>{inner}</Link>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+        <main className="min-w-0 flex-1">{children}</main>
+      </div>
     </div>
   );
 }
