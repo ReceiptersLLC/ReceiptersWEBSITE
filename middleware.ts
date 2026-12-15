@@ -52,6 +52,8 @@ const FIREBASE_CONNECT = [
 ]
 // Products with their own owner console are shown inside the receipters.com console (app/console/[product]).
 const CONSOLE_FRAMES = ['https://www.bodapos.com', 'https://plus-owner.chomapos.com']
+// FursaPay's back end, called by the console's FursaPay page (components/console/FursaPayOwner.tsx).
+const CONSOLE_CONNECT = ['https://api.fursapay.com']
 
 const FIREBASE_FRAMES = [
   'https://*.firebaseapp.com',
@@ -65,7 +67,7 @@ function contentSecurityPolicy(nonce: string, stateproof: boolean) {
   // getstateproof.com loads nothing from other sites. receipters.com also allows the chat widget's
   // files, HTTPS images (the widget shows WhatsApp avatars) and Firebase sign-in.
   const widget = stateproof ? '' : ` ${CHAT_WIDGET}`
-  const firebase = stateproof ? '' : ` ${FIREBASE_CONNECT.join(' ')}`
+  const firebase = stateproof ? '' : ` ${[...FIREBASE_CONNECT, ...CONSOLE_CONNECT].join(' ')}`
   return [
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${dev ? " 'unsafe-eval'" : ''}`,
