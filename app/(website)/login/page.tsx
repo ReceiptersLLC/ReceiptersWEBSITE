@@ -8,6 +8,8 @@ import { useTranslation } from 'react-i18next';
 import TextInput from '@/components/TextInput';
 import { toast } from 'sonner';
 import { ArrowLeft } from 'lucide-react';
+import Link from 'next/link';
+import { authErrorMessage } from '@/lib/authErrors';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -30,7 +32,7 @@ export default function LoginPage() {
       toast.success(t('login.toast.success') || 'Logged in successfully!');
       router.push('/login/verify');
     } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : t('login.toast.failed');
+      const message = authErrorMessage(err, t('login.toast.failed'));
       toast.error(message);
       setError(message);
     } finally {
@@ -47,7 +49,7 @@ export default function LoginPage() {
       toast.success('Logged in with Google!');
       router.push('/login/verify');
     } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : 'Google login failed';
+      const message = authErrorMessage(err, 'Google sign-in failed. Try again.');
       toast.error(message);
       setError(message);
     } finally {
@@ -143,6 +145,7 @@ export default function LoginPage() {
                 onTextChange={setPassword}
                 required
               />
+              <div className="flex items-center justify-between gap-4">
               <label className="flex items-center gap-2 text-sm text-gray-700">
                 <input
                   type="checkbox"
@@ -153,6 +156,10 @@ export default function LoginPage() {
                 />
                 {t('login.rememberMe', 'Remember me')}
               </label>
+                <Link href="/forgot-password" className="text-sm font-medium text-indigo-600 hover:text-indigo-500">
+                  {t('login.forgotPassword', 'Forgot password?')}
+                </Link>
+              </div>
               {error && <div className="text-red-500 text-sm text-center">{error}</div>}
               <Button type="submit" disabled={loading}>
                 {loading ? t('login.button.signingIn') : t('login.button.signIn')}

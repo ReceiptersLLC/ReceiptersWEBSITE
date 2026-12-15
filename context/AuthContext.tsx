@@ -11,6 +11,7 @@ import {
   setPersistence,
   browserLocalPersistence,
   browserSessionPersistence,
+  sendPasswordResetEmail,
 } from "firebase/auth";
 import { auth, db } from "@/lib/firebase";
 import { doc, getDoc, setDoc } from "firebase/firestore";
@@ -26,6 +27,8 @@ interface AuthContextType {
   signUp: (payload: Record<string, string>) => Promise<void>;
   loginWithGoogle: () => Promise<void>;
   logout: () => Promise<void>;
+  /** Emails a password reset link. Firebase sends nothing if no account uses the address. */
+  resetPassword: (email: string) => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -126,6 +129,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     await firebaseSignOut(auth);
   };
 
+  const resetPassword = async (email: string) => {
+    assertAuthAvailable();
+    await sendPasswordResetEmail(auth, email, { url: `${window.location.origin}/login` });
+  };
+
   return (
     <AuthContext.Provider
       value={{
@@ -136,6 +144,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         signUp,
         loginWithGoogle,
         logout,
+        resetPassword,
       }}
     >
       {children}
