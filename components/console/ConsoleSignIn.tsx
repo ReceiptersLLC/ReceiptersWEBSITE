@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Eye, EyeOff } from 'lucide-react';
 import { useRouter, useSearchParams } from 'next/navigation';
 
 type Mode = 'password' | 'link-sent' | 'setup';
@@ -23,6 +23,7 @@ export default function ConsoleSignIn() {
   const [email, setEmail] = useState('receipters@receipters.com');
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
+  const [show, setShow] = useState(false);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<Notice>(
     params.get('error') === 'link'
@@ -115,9 +116,31 @@ export default function ConsoleSignIn() {
                 Choose a password of at least 12 characters. From now on you sign in with your email and this password.
               </p>
               <label htmlFor="new-pw" className="mt-8 block text-[15px] font-semibold">New password</label>
-              <input id="new-pw" type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} className={field} />
+              <div className="relative">
+                <input id="new-pw" type={show ? 'text' : 'password'} autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} className={`${field} pr-11`} />
+                <button
+                  type="button"
+                  onClick={() => setShow((v) => !v)}
+                  aria-label={show ? 'Hide password' : 'Show password'}
+                  aria-pressed={show}
+                  className="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-muted hover:text-ink"
+                >
+                  {show ? <EyeOff className="size-5" aria-hidden="true" /> : <Eye className="size-5" aria-hidden="true" />}
+                </button>
+              </div>
               <label htmlFor="confirm-pw" className="mt-5 block text-[15px] font-semibold">Confirm password</label>
-              <input id="confirm-pw" type="password" autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} className={field} />
+              <div className="relative">
+                <input id="confirm-pw" type={show ? 'text' : 'password'} autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} className={`${field} pr-11`} />
+                <button
+                  type="button"
+                  onClick={() => setShow((v) => !v)}
+                  aria-label={show ? 'Hide password' : 'Show password'}
+                  aria-pressed={show}
+                  className="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-muted hover:text-ink"
+                >
+                  {show ? <EyeOff className="size-5" aria-hidden="true" /> : <Eye className="size-5" aria-hidden="true" />}
+                </button>
+              </div>
               <button type="submit" disabled={busy} className={`${primaryButton} mt-6`}>
                 {busy ? 'Saving...' : 'Save password and sign in'}
               </button>
@@ -131,7 +154,18 @@ export default function ConsoleSignIn() {
               <label htmlFor="owner-email" className="mt-8 block text-[15px] font-semibold">Owner email</label>
               <input id="owner-email" type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} className={field} />
               <label htmlFor="owner-pw" className="mt-5 block text-[15px] font-semibold">Password</label>
-              <input id="owner-pw" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} className={field} />
+              <div className="relative">
+                <input id="owner-pw" type={show ? 'text' : 'password'} autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} className={`${field} pr-11`} />
+                <button
+                  type="button"
+                  onClick={() => setShow((v) => !v)}
+                  aria-label={show ? 'Hide password' : 'Show password'}
+                  aria-pressed={show}
+                  className="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-muted hover:text-ink"
+                >
+                  {show ? <EyeOff className="size-5" aria-hidden="true" /> : <Eye className="size-5" aria-hidden="true" />}
+                </button>
+              </div>
               <button type="submit" disabled={busy || !email || !password} className={`${primaryButton} mt-6`}>
                 {busy ? 'Signing in...' : 'Sign in'}
               </button>
