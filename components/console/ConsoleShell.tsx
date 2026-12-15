@@ -45,12 +45,7 @@ export default function ConsoleShell({ owner, children }: { owner: string; child
 
       <div className="flex gap-8 px-5 py-6 sm:px-6 lg:py-8">
         <nav aria-label="Products" className="hidden w-52 shrink-0 lg:block">
-          <Link
-            href="/console"
-            className={`block border-b-2 pb-3 font-serif text-2xl font-medium tracking-tight ${pathname === '/console' ? 'border-primary text-ink' : 'border-line text-ink hover:border-primary'}`}
-          >
-            Products
-          </Link>
+          <h2 className="border-b-2 border-line pb-3 font-serif text-2xl font-medium tracking-tight">Products</h2>
           <ul className="m-0 mt-2 list-none p-0">
             {consoleProducts.map((p) => {
               const href = `/console/${p.slug}`;
@@ -72,7 +67,23 @@ export default function ConsoleShell({ owner, children }: { owner: string; child
             })}
           </ul>
         </nav>
-        <main className="min-w-0 flex-1">{children}</main>
+        <main className="min-w-0 flex-1">
+          {/* Phones and tablets have no Products list, so they choose the product here. */}
+          <div className="mb-5 flex items-center gap-3 lg:hidden">
+            <label htmlFor="switch-product" className="text-sm font-semibold text-muted">Product</label>
+            <select
+              id="switch-product"
+              value={pathname.split('/')[2] ?? ''}
+              onChange={(e) => router.push(`/console/${e.target.value}`)}
+              className="flex-1 border border-line bg-white px-3 py-2.5 text-sm font-semibold text-ink outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+            >
+              {consoleProducts.map((p) => (
+                <option key={p.slug} value={p.slug}>{p.name}</option>
+              ))}
+            </select>
+          </div>
+          {children}
+        </main>
       </div>
     </div>
   );
