@@ -55,11 +55,13 @@ export default function ConsoleShell({ owner, children }: { owner: string; child
             {consoleProducts.map((p) => {
               const href = `/console/${p.slug}`;
               const active = pathname === `/console/${p.slug}`;
-              const cls = `flex items-center gap-3 border-b border-line py-2.5 text-[15px] font-semibold transition-colors ${active ? 'text-primary' : 'text-ink hover:text-primary'}`;
+              const cls = `flex items-center gap-3 border-b border-line py-2.5 text-[15px] font-semibold transition-colors ${active ? 'text-ink' : 'text-ink hover:text-primary'}`;
               const inner = (
                 <>
                   <ProductLogo product={p} size={30} />
-                  <span className={`min-w-0 flex-1 truncate ${active ? 'underline decoration-2 underline-offset-4' : ''}`}>{p.name}</span>
+                  <span className="min-w-0 flex-1">
+                    <span className={`inline-block max-w-full truncate align-middle ${active ? 'bg-primary px-2 py-0.5 text-white' : ''}`}>{p.name}</span>
+                  </span>
                 </>
               );
               return (
