@@ -17,6 +17,17 @@ export default function HeroSection() {
           <p className="mt-6 max-w-xl text-[1.1rem] leading-[1.7] text-white/75">
             {t("landing.hero.newDescription")}
           </p>
+          <p className="mt-4 max-w-xl font-serif text-xl italic leading-snug text-white">
+            {t("landing.hero.lead")}
+          </p>
+          <dl className="mt-8 grid max-w-xl gap-4 border-l-2 border-white/25 pl-5 sm:grid-cols-3 sm:gap-6">
+            {[1, 2, 3].map((n) => (
+              <div key={n}>
+                <dt className="text-sm font-semibold text-white">{t(`landing.hero.point${n}Title`)}</dt>
+                <dd className="mt-1 text-sm leading-relaxed text-white/70">{t(`landing.hero.point${n}Text`)}</dd>
+              </div>
+            ))}
+          </dl>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Link
               href="/#get-the-app"
