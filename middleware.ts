@@ -40,21 +40,39 @@ function isCrossSiteWrite(request: NextRequest, host: string) {
 // The WhatsApp chat button on receipters.com (components/WhatsAppWidget.tsx), loaded only with consent.
 const CHAT_WIDGET = 'https://d2mpatx37cqexb.cloudfront.net'
 
+// Google Firebase runs sign-in and account creation on receipters.com (context/AuthContext.tsx):
+// the Auth and Firestore APIs, and the sign-in window for Google and Facebook, which Firebase
+// opens from the project's auth domain in a hidden frame.
+const FIREBASE_AUTH_DOMAIN = process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN
+const FIREBASE_CONNECT = [
+  'https://identitytoolkit.googleapis.com',
+  'https://securetoken.googleapis.com',
+  'https://firestore.googleapis.com',
+  'https://www.googleapis.com',
+]
+const FIREBASE_FRAMES = [
+  'https://*.firebaseapp.com',
+  ...(FIREBASE_AUTH_DOMAIN && !FIREBASE_AUTH_DOMAIN.endsWith('.firebaseapp.com') ? [`https://${FIREBASE_AUTH_DOMAIN}`] : []),
+  'https://accounts.google.com',
+  'https://apis.google.com',
+]
+
 function contentSecurityPolicy(nonce: string, stateproof: boolean) {
   const dev = process.env.NODE_ENV === 'development'
-  // getstateproof.com loads nothing from other sites; receipters.com allows the chat widget's files
-  // and HTTPS images (the widget shows WhatsApp avatars).
+  // getstateproof.com loads nothing from other sites. receipters.com also allows the chat widget's
+  // files, HTTPS images (the widget shows WhatsApp avatars) and Firebase sign-in.
   const widget = stateproof ? '' : ` ${CHAT_WIDGET}`
+  const firebase = stateproof ? '' : ` ${FIREBASE_CONNECT.join(' ')}`
   return [
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${dev ? " 'unsafe-eval'" : ''}`,
     `style-src 'self' 'unsafe-inline'${widget}`,
     `img-src 'self' data: blob:${stateproof ? '' : ' https:'}`,
     `font-src 'self' data:${widget}`,
-    `connect-src 'self'${widget}${dev ? ' ws:' : ''}`,
+    `connect-src 'self'${widget}${firebase}${dev ? ' ws:' : ''}`,
     "manifest-src 'self'",
     "worker-src 'self'",
-    "frame-src 'none'",
+    stateproof ? "frame-src 'none'" : `frame-src ${FIREBASE_FRAMES.join(' ')}`,
     stateproof ? "frame-ancestors 'none'" : "frame-ancestors 'self'",
     "base-uri 'self'",
     "form-action 'self'",
