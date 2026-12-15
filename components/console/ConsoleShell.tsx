@@ -20,7 +20,7 @@ export default function ConsoleShell({ owner, children }: { owner: string; child
   return (
     <div className="min-h-screen bg-mist text-ink">
       <header className="bg-primary-depth text-white">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
+        <div className="flex h-16 items-center justify-between gap-4 px-5 sm:px-6">
           <Link href="/console" className="flex items-center gap-3">
             <span className="relative block size-8">
               <Image src="/img/logo.svg" alt="" fill className="object-contain" />
@@ -38,13 +38,13 @@ export default function ConsoleShell({ owner, children }: { owner: string; child
       </header>
 
       <div role="note" className="border-b border-line bg-white">
-        <p className="mx-auto max-w-7xl px-5 py-2.5 text-sm text-muted sm:px-8">
+        <p className="px-5 py-2.5 text-sm text-muted sm:px-6">
           Invites email the person you invite. Admin accounts are not stored yet, so this list empties when you reload the page.
         </p>
       </div>
 
-      <div className="mx-auto flex max-w-7xl gap-10 px-5 py-10 sm:px-8 lg:py-14">
-        <nav aria-label="Products" className="hidden w-56 shrink-0 lg:block">
+      <div className="flex gap-8 px-5 py-6 sm:px-6 lg:py-8">
+        <nav aria-label="Products" className="hidden w-52 shrink-0 lg:block">
           <Link
             href="/console"
             className={`block border-b-2 pb-3 font-serif text-2xl font-medium tracking-tight ${pathname === '/console' ? 'border-primary text-ink' : 'border-line text-ink hover:border-primary'}`}
