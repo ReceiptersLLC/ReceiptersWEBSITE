@@ -8,7 +8,6 @@ import {
   User,
   GoogleAuthProvider,
   signInWithPopup,
-  FacebookAuthProvider,
 } from "firebase/auth";
 import { auth, db } from "@/lib/firebase";
 import { doc, getDoc, setDoc } from "firebase/firestore";
@@ -22,7 +21,6 @@ interface AuthContextType {
   login: (email: string, password: string) => Promise<void>;
   signUp: (payload: Record<string, string>) => Promise<void>;
   loginWithGoogle: () => Promise<void>;
-  loginWithFacebook: () => Promise<void>;
   logout: () => Promise<void>;
 }
 
@@ -120,33 +118,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const loginWithFacebook = async () => {
-    assertAuthAvailable();
-    const provider = new FacebookAuthProvider();
-    const result = await signInWithPopup(auth, provider);
-    
-    if (result.user) {
-      try {
-        // Sync user profile to Firestore database if they are a new user
-        const userDocRef = doc(db, "users", result.user.uid);
-        const userDoc = await getDoc(userDocRef);
-        if (!userDoc.exists()) {
-          const names = result.user.displayName?.split(" ") || [];
-          await setDoc(userDocRef, {
-            firstName: names[0] || "",
-            middleName: "",
-            lastName: names.slice(1).join(" ") || "",
-            email: result.user.email || "",
-            phoneNumber: result.user.phoneNumber || "",
-            createdAt: new Date().toISOString(),
-          });
-        }
-      } catch (firestoreError) {
-        console.warn("Failed to sync user profile to Firestore (Firestore might not be initialized):", firestoreError);
-      }
-    }
-  };
-
   const logout = async () => {
     if (!authAvailable) return;
     await firebaseSignOut(auth);
@@ -161,7 +132,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         login,
         signUp,
         loginWithGoogle,
-        loginWithFacebook,
         logout,
       }}
     >

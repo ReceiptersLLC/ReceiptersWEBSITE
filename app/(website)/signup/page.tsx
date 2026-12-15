@@ -17,10 +17,10 @@ export default function SignupPage() {
   const [phoneNumber, setPhoneNumber] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
-  const [oauthLoading, setOauthLoading] = useState({ google: false, facebook: false });
+  const [oauthLoading, setOauthLoading] = useState({ google: false });
 
   const router = useRouter();
-  const { signUp, loginWithGoogle, loginWithFacebook, authAvailable } = useAuth();
+  const { signUp, loginWithGoogle, authAvailable } = useAuth();
 
   const handleSignup = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -65,21 +65,6 @@ export default function SignupPage() {
     }
   };
 
-  const handleFacebookSignup = async () => {
-    setOauthLoading((prev) => ({ ...prev, facebook: true }));
-
-    try {
-      await loginWithFacebook();
-      toast.success('Signed up with Facebook!');
-      router.push('/download');
-    } catch (err: unknown) {
-      const errorObj = err as { message?: string };
-      toast.error(errorObj.message || t('signup.toast.facebookFailed'));
-    } finally {
-      setOauthLoading((prev) => ({ ...prev, facebook: false }));
-    }
-  };
-
 
   return (
     <div className="flex min-h-screen flex-col justify-center py-12 px-6 lg:px-8">
@@ -112,21 +97,6 @@ export default function SignupPage() {
                 </svg>
               )}
               {t('signup.continueWithGoogle')}
-            </button>
-
-            <button
-              onClick={handleFacebookSignup}
-              disabled={oauthLoading.facebook}
-              className="w-full flex items-center justify-center gap-2 px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-            >
-              {oauthLoading.facebook ? (
-                <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-gray-900 mr-2"></div>
-              ) : (
-                <svg width="20" height="20" fill="currentColor" className="mr-2 text-blue-600">
-                  <path d="M22.675 0h-21.35C.6 0 0 .6 0 1.326v21.348C0 23.4.6 24 1.326 24H12.82v-9.294H9.692V11.01h3.127V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.686.235 2.686.235v3.24l-1.918.001c-1.504 0-1.797.715-1.797 1.763v2.313h3.587l-.467 3.696h-3.12V24h6.116C23.4 24 24 23.4 24 22.674V1.326C24 .6 23.4 0 22.675 0" />
-                </svg>
-              )}
-              {t('signup.continueWithFacebook')}
             </button>
           </div>
 
