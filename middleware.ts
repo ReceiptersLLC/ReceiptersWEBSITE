@@ -50,6 +50,9 @@ const FIREBASE_CONNECT = [
   'https://firestore.googleapis.com',
   'https://www.googleapis.com',
 ]
+// Products with their own owner console are shown inside the receipters.com console (app/console/[product]).
+const CONSOLE_FRAMES = ['https://www.bodapos.com', 'https://plus-owner.chomapos.com']
+
 const FIREBASE_FRAMES = [
   'https://*.firebaseapp.com',
   ...(FIREBASE_AUTH_DOMAIN && !FIREBASE_AUTH_DOMAIN.endsWith('.firebaseapp.com') ? [`https://${FIREBASE_AUTH_DOMAIN}`] : []),
@@ -72,7 +75,7 @@ function contentSecurityPolicy(nonce: string, stateproof: boolean) {
     `connect-src 'self'${widget}${firebase}${dev ? ' ws:' : ''}`,
     "manifest-src 'self'",
     "worker-src 'self'",
-    stateproof ? "frame-src 'none'" : `frame-src ${FIREBASE_FRAMES.join(' ')}`,
+    stateproof ? "frame-src 'none'" : `frame-src ${[...FIREBASE_FRAMES, ...CONSOLE_FRAMES].join(' ')}`,
     stateproof ? "frame-ancestors 'none'" : "frame-ancestors 'self'",
     "base-uri 'self'",
     "form-action 'self'",

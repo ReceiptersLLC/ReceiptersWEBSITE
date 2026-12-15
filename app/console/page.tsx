@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowRight, ExternalLink } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import ProductLogo from '@/components/console/ProductLogo';
 import { useConsole } from '@/components/console/ConsoleProvider';
 import { consoleProducts, timeAgo } from '@/lib/console/data';
@@ -41,7 +41,7 @@ export default function ConsoleHome() {
 
               {external ? (
                 <p className="flex-1 text-sm leading-relaxed text-muted">
-                  Managed in its own owner console. Opens in a new tab.
+                  Managed in its own owner console, shown here.
                 </p>
               ) : (
                 <dl className="grid flex-1 grid-cols-5 gap-px border border-line bg-line text-center">
@@ -64,11 +64,7 @@ export default function ConsoleHome() {
                 {!external && <span className="text-sm text-muted">{recent === null ? 'No activity yet' : `Active ${timeAgo(recent)}`}</span>}
                 <span className="flex shrink-0 items-center gap-1.5 text-sm font-semibold text-primary">
                   {external ? 'Open console' : 'Manage'}
-                  {external ? (
-                    <ExternalLink className="size-4" aria-hidden="true" />
-                  ) : (
-                    <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-                  )}
+                  <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                 </span>
               </div>
             </>
@@ -79,15 +75,9 @@ export default function ConsoleHome() {
 
           return (
             <li key={p.slug}>
-              {external ? (
-                <a href={external} target="_blank" rel="noopener noreferrer" className={rowClass}>
-                  {body}
-                </a>
-              ) : (
-                <Link href={`/console/${p.slug}`} className={rowClass}>
-                  {body}
-                </Link>
-              )}
+              <Link href={`/console/${p.slug}`} className={rowClass}>
+                {body}
+              </Link>
             </li>
           );
         })}
