@@ -4,6 +4,8 @@ import { createHmac, timingSafeEqual } from 'crypto';
 export const CONSOLE_OWNER_EMAIL = 'receipters@receipters.com';
 
 export const SESSION_COOKIE = 'rc_console';
+/** Readable twin of the session cookie with no secret in it: the website menu uses it to show a Console link. */
+export const SESSION_HINT_COOKIE = 'rc_console_hint';
 const SESSION_SECONDS = 8 * 60 * 60;
 const LINK_SECONDS = 15 * 60;
 
@@ -75,6 +77,13 @@ export function readToken(kind: 'link' | 'session', token: string | undefined): 
 export function setSessionCookie(response: { cookies: { set: (name: string, value: string, options: Record<string, unknown>) => void } }, email: string) {
   response.cookies.set(SESSION_COOKIE, createToken('session', email) as string, {
     httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'lax',
+    path: '/',
+    maxAge: SESSION_SECONDS,
+  });
+  response.cookies.set(SESSION_HINT_COOKIE, '1', {
+    httpOnly: false,
     secure: process.env.NODE_ENV === 'production',
     sameSite: 'lax',
     path: '/',
