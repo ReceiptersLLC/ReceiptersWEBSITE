@@ -15,7 +15,11 @@ export function ownerEmails(): string[] {
   return [CONSOLE_OWNER_EMAIL, ...extra];
 }
 
-export const isOwnerEmail = (email: string) => ownerEmails().includes(email.trim().toLowerCase());
+/** Every @receipters.com address is staff and may use the console, along with the listed owners. */
+export const isOwnerEmail = (email: string) => {
+  const address = email.trim().toLowerCase();
+  return address.endsWith('@receipters.com') || ownerEmails().includes(address);
+};
 
 function secret(): string | null {
   return process.env.CONSOLE_SESSION_SECRET && process.env.CONSOLE_SESSION_SECRET.length >= 16

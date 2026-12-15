@@ -38,7 +38,7 @@ export default function SignupPage() {
     try {
       await signUp(payload);
       toast.success(t('signup.toast.successLogin') || 'Registered and logged in successfully!');
-      router.push('/download');
+      router.push('/login/verify');
     } catch (err: unknown) {
       if (process.env.NODE_ENV === 'development') {
         console.warn('Signup failed:', err);
@@ -56,7 +56,7 @@ export default function SignupPage() {
     try {
       await loginWithGoogle();
       toast.success('Signed up with Google!');
-      router.push('/download');
+      router.push('/login/verify');
     } catch (err: unknown) {
       const errorObj = err as { message?: string };
       toast.error(errorObj.message || t('signup.toast.googleFailed'));
