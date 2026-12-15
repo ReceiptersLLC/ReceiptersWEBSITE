@@ -2,31 +2,36 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { useAuth } from '@/context/AuthContext';
 import Button from '@/components/Button';
 import TextInput from '@/components/TextInput';
-import { authErrorMessage } from '@/lib/authErrors';
 
 /** Sends a Firebase password reset link to the email address entered. */
 export default function ForgotPasswordPage() {
-  const { resetPassword } = useAuth();
   const [email, setEmail] = useState('');
   const [sent, setSent] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [noAccount, setNoAccount] = useState(false);
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setError(null);
+    setNoAccount(false);
     setLoading(true);
     try {
-      await resetPassword(email.trim());
-      setSent(true);
-    } catch (err) {
-      const code = (err as { code?: string })?.code;
-      // Same answer whether or not an account exists, so the page does not reveal who has one.
-      if (code === 'auth/user-not-found') setSent(true);
-      else setError(authErrorMessage(err, 'We could not send the email. Try again shortly.'));
+      const res = await fetch('/api/auth/reset-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email.trim() }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) setSent(true);
+      else {
+        setNoAccount(Boolean(data.noAccount));
+        setError(data.message || 'We could not send the email. Try again shortly.');
+      }
+    } catch {
+      setError('Check your internet connection and try again.');
     } finally {
       setLoading(false);
     }
@@ -44,9 +49,8 @@ export default function ForgotPasswordPage() {
           {sent ? (
             <div role="status" className="space-y-4 text-center">
               <p className="text-base text-gray-900">
-                If an account uses <span className="font-semibold">{email.trim()}</span>, a reset link is on its way. Check your inbox and spam folder.
+                We sent a reset link to <span className="font-semibold">{email.trim()}</span>. Check your inbox, and your spam folder if it is not there within a few minutes.
               </p>
-              <p className="text-sm text-gray-600">No email after a few minutes? You may not have an account yet.</p>
               <div className="flex justify-center gap-6 text-sm font-medium">
                 <Link href="/login" className="text-indigo-600 hover:text-indigo-500">Back to sign in</Link>
                 <Link href="/signup" className="text-indigo-600 hover:text-indigo-500">Create an account</Link>
@@ -55,7 +59,17 @@ export default function ForgotPasswordPage() {
           ) : (
             <form className="space-y-6" onSubmit={handleSubmit}>
               <TextInput name="email" label="Email address" type="email" autoComplete="email" value={email} onTextChange={setEmail} required />
-              {error && <div role="alert" className="text-red-600 text-sm text-center">{error}</div>}
+              {error && (
+                <div role="alert" className="text-red-600 text-sm text-center">
+                  {error}
+                  {noAccount && (
+                    <>
+                      {' '}
+                      <Link href="/signup" className="font-semibold text-indigo-600 underline hover:text-indigo-500">Create an account</Link>
+                    </>
+                  )}
+                </div>
+              )}
               <Button type="submit" disabled={loading}>{loading ? 'Sending…' : 'Email me a reset link'}</Button>
               <p className="text-center text-sm">
                 <Link href="/login" className="font-medium text-indigo-600 hover:text-indigo-500">Back to sign in</Link>
