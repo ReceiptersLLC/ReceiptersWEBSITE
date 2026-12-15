@@ -57,7 +57,7 @@ export default function ProductConsole() {
   if (product.externalConsoleUrl) {
     // Shown here, in the console, so owners never leave it. The product's own sign-in runs inside the frame.
     return (
-      <div className="flex h-[calc(100vh-11rem)] min-h-[560px] flex-col">
+      <div className="flex h-[calc(100vh-9.5rem)] min-h-[560px] flex-col">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
           <h1 className="font-serif text-2xl font-medium tracking-tight">{product.name} console</h1>
           <a
