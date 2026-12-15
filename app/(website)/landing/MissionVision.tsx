@@ -17,15 +17,27 @@ export default function MissionVision() {
             {t("landing.mission.link")}
           </Link>
         </div>
+        <p className="mt-5 max-w-3xl text-lg leading-relaxed text-muted">{t("landing.mission.intro")}</p>
+
         <div className="mt-10 grid border-l border-t border-line lg:grid-cols-2">
           <div className="border-b border-r border-line bg-white p-7 sm:p-9">
             <h3 className="text-lg font-semibold text-ink">{t("about.mission.title")}</h3>
-            <p className="mt-3 text-[17px] leading-relaxed text-muted">{t("about.mission.description")}</p>
+            <p className="mt-3 text-[17px] leading-relaxed text-muted">{t("landing.mission.missionText")}</p>
           </div>
           <div className="border-b border-r border-line bg-white p-7 sm:p-9">
             <h3 className="text-lg font-semibold text-ink">{t("about.vision.title")}</h3>
-            <p className="mt-3 text-[17px] leading-relaxed text-muted">{t("about.vision.africa")}</p>
+            <p className="mt-3 text-[17px] leading-relaxed text-muted">{t("landing.mission.visionText")}</p>
           </div>
+        </div>
+
+        <h3 className="mt-14 font-serif text-2xl font-medium tracking-tight text-ink">{t("landing.mission.pillarsTitle")}</h3>
+        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {[1, 2, 3, 4].map((n) => (
+            <div key={n} className="rounded-xl border border-line bg-white p-6">
+              <h4 className="text-base font-semibold text-ink">{t(`landing.mission.pillar${n}Title`)}</h4>
+              <p className="mt-2 text-[15px] leading-relaxed text-muted">{t(`landing.mission.pillar${n}Text`)}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>
