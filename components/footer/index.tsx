@@ -190,6 +190,6 @@ const companyItems = [
   { id: 3, name: "navbar.link.blogs", url: "/blogs" },
   { id: 4, name: "navbar.link.announcement", url: "/blogs/announcement" },
   { id: 5, name: "navbar.link.careers", url: "/careers" },
-  { id: 6, name: "navbar.link.app", url: "/download" },
+  { id: 6, name: "navbar.link.app", url: "/#get-the-app" },
   { id: 7, name: "navbar.link.contact", url: "/contact" },
 ];

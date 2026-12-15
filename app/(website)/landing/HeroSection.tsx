@@ -19,7 +19,7 @@ export default function HeroSection() {
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Link
-              href="/download"
+              href="/#get-the-app"
               className="inline-flex items-center justify-center bg-white px-7 py-3.5 text-sm font-semibold text-ink transition-all hover:-translate-y-0.5 hover:bg-mist hover:shadow-[0_12px_24px_-8px_rgba(0,0,0,0.45)]"
             >
               {t("landing.hero.newButton1")}

@@ -81,7 +81,7 @@ export function AppSection() {
   const { t } = useTranslation("common");
 
   return (
-      <section className="bg-white">
+      <section id="get-the-app" className="scroll-mt-28 bg-white">
         <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">

@@ -19,7 +19,7 @@ export default function CallToAction() {
         </div>
         <div className="flex flex-col gap-3 sm:flex-row lg:shrink-0">
           <Link
-            href="/download"
+            href="/#get-the-app"
             className="inline-flex items-center justify-center bg-white px-7 py-3.5 text-sm font-semibold text-primary transition-all hover:-translate-y-0.5 hover:bg-mist"
           >
             {t("landing.cta.newButton1")}

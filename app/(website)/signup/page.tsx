@@ -78,7 +78,7 @@ export default function SignupPage() {
           {!authAvailable && (
             <div role="alert" className="mb-6 rounded-md border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
               Sign-in is temporarily unavailable on the website. Please use the Receipters app
-              {' '}(<a href="/download" className="font-medium underline">download it here</a>).
+              {' '}(<a href="/#get-the-app" className="font-medium underline">download it here</a>).
             </div>
           )}
           <div className="space-y-3 mb-6">
