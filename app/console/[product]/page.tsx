@@ -4,6 +4,7 @@ import { useMemo, useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { ArrowLeft, ExternalLink, Pause, Play, Search, UserPlus, UserX, X } from 'lucide-react';
+import ProductLogo from '@/components/console/ProductLogo';
 import { useConsole } from '@/components/console/ConsoleProvider';
 import StatusBadge from '@/components/console/StatusBadge';
 import { consoleProducts, timeAgo, type AccountStatus, type AdminAccount } from '@/lib/console/data';
@@ -59,7 +60,10 @@ export default function ProductConsole() {
     return (
       <div className="flex h-[calc(100vh-9.5rem)] min-h-[560px] flex-col">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-          <h1 className="font-serif text-2xl font-medium tracking-tight">{product.name} console</h1>
+          <h1 className="flex items-center gap-3 font-serif text-2xl font-medium tracking-tight">
+            <ProductLogo product={product} size={36} />
+            {product.name} console
+          </h1>
           <a
             href={product.externalConsoleUrl}
             target="_blank"
@@ -162,7 +166,10 @@ export default function ProductConsole() {
 
       <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="font-serif text-3xl font-medium tracking-tight sm:text-4xl">{product.name} console</h1>
+          <h1 className="flex items-center gap-4 font-serif text-3xl font-medium tracking-tight sm:text-4xl">
+            <ProductLogo product={product} size={52} />
+            {product.name} console
+          </h1>
           <p className="mt-2 text-lg text-muted">{product.description}</p>
         </div>
         <button
