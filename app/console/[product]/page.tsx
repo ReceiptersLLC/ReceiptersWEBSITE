@@ -18,7 +18,7 @@ const filters: Array<{ key: 'all' | AccountStatus; label: string }> = [
 ];
 
 const input =
-  'w-full border border-line bg-white px-3.5 py-2.5 text-[15px] text-ink outline-none focus:border-primary focus:ring-2 focus:ring-primary/20';
+  'w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-[15px] text-ink outline-none focus:border-primary focus:ring-2 focus:ring-primary/20';
 
 export default function ProductConsole() {
   const { product: slug } = useParams<{ product: string }>();
@@ -76,7 +76,7 @@ export default function ProductConsole() {
           key={product.slug}
           src={product.externalConsoleUrl}
           title={`${product.name} owner console`}
-          className="w-full flex-1 border border-line bg-white"
+          className="w-full flex-1 rounded-xl border border-line bg-white"
           referrerPolicy="strict-origin-when-cross-origin"
         />
       </div>
@@ -118,12 +118,12 @@ export default function ProductConsole() {
   const actions = (a: AdminAccount) => (
     <div className="flex flex-wrap gap-2">
       {a.status === 'active' && (
-        <button type="button" onClick={() => setStatus(a.id, 'paused')} className="inline-flex items-center gap-1.5 border border-line bg-white px-3 py-1.5 text-sm font-semibold hover:border-primary hover:text-primary">
+        <button type="button" onClick={() => setStatus(a.id, 'paused')} className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-white px-3 py-1.5 text-sm font-semibold hover:border-primary hover:text-primary">
           <Pause className="size-3.5" aria-hidden="true" /> Pause
         </button>
       )}
       {a.status === 'paused' && (
-        <button type="button" onClick={() => setStatus(a.id, 'active')} className="inline-flex items-center gap-1.5 border border-line bg-white px-3 py-1.5 text-sm font-semibold hover:border-primary hover:text-primary">
+        <button type="button" onClick={() => setStatus(a.id, 'active')} className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-white px-3 py-1.5 text-sm font-semibold hover:border-primary hover:text-primary">
           <Play className="size-3.5" aria-hidden="true" /> Resume
         </button>
       )}
@@ -132,7 +132,7 @@ export default function ProductConsole() {
           <UserX className="size-3.5" aria-hidden="true" /> Deactivate
         </button>
       ) : (
-        <button type="button" onClick={() => setStatus(a.id, 'active')} className="inline-flex items-center gap-1.5 border border-line bg-white px-3 py-1.5 text-sm font-semibold hover:border-primary hover:text-primary">
+        <button type="button" onClick={() => setStatus(a.id, 'active')} className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-white px-3 py-1.5 text-sm font-semibold hover:border-primary hover:text-primary">
           <Play className="size-3.5" aria-hidden="true" /> Reactivate
         </button>
       )}
@@ -152,13 +152,13 @@ export default function ProductConsole() {
         <button
           type="button"
           onClick={() => setInviting((v) => !v)}
-          className="inline-flex items-center justify-center gap-2 bg-primary px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-ink"
+          className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-ink"
         >
           <UserPlus className="size-4" aria-hidden="true" /> Invite admin
         </button>
       </div>
 
-      <dl className="mt-8 grid grid-cols-2 gap-px border border-line bg-line sm:grid-cols-5">
+      <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-5">
         {[
           ['Business IDs', businessIds.length],
           ['Admins', list.length],
@@ -174,7 +174,7 @@ export default function ProductConsole() {
       </dl>
 
       {inviting && (
-        <form method="post" onSubmit={submit} noValidate className="mt-6 border border-line bg-white p-6">
+        <form method="post" onSubmit={submit} noValidate className="mt-6 rounded-xl border border-line bg-white p-6">
           <h2 className="font-serif text-xl font-medium">Invite an admin to {product.name}</h2>
           <div className="mt-5 grid gap-4 md:grid-cols-4">
             <div>
@@ -201,18 +201,18 @@ export default function ProductConsole() {
           {formError && <p role="alert" className="mt-3 text-sm text-red-700">{formError}</p>}
           <div className="mt-5 flex gap-3">
             <button type="submit" disabled={sending} className="bg-primary px-6 py-3 text-sm font-semibold text-white hover:bg-ink disabled:opacity-60">{sending ? 'Sending...' : 'Send invite'}</button>
-            <button type="button" onClick={() => setInviting(false)} className="border border-line px-6 py-3 text-sm font-semibold hover:border-primary">Cancel</button>
+            <button type="button" onClick={() => setInviting(false)} className="rounded-lg border border-line px-6 py-3 text-sm font-semibold hover:border-primary">Cancel</button>
           </div>
         </form>
       )}
 
-      {notice && <p role="status" className="mt-6 border border-line bg-white px-5 py-3 text-[15px] text-signal">{notice}</p>}
+      {notice && <p role="status" className="mt-6 rounded-xl border border-line bg-white px-5 py-3 text-[15px] text-signal">{notice}</p>}
 
       <section className="mt-10">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <h2 className="font-serif text-2xl font-medium tracking-tight">Admin accounts</h2>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-            <div role="tablist" aria-label="Filter by status" className="flex border border-line bg-white">
+            <div role="tablist" aria-label="Filter by status" className="flex overflow-hidden rounded-lg border border-line bg-white">
               {filters.map((f) => (
                 <button
                   key={f.key}
@@ -240,7 +240,7 @@ export default function ProductConsole() {
         </div>
 
         {/* Table on wide screens */}
-        <div className="mt-5 hidden overflow-x-auto border border-line bg-white md:block">
+        <div className="mt-5 hidden overflow-x-auto rounded-xl border border-line bg-white md:block">
           <table className="w-full min-w-[56rem] border-collapse text-left text-[15px]">
             <thead className="bg-mist text-sm">
               <tr>
@@ -270,7 +270,7 @@ export default function ProductConsole() {
         {/* Cards on phones */}
         <ul className="m-0 mt-5 list-none space-y-3 p-0 md:hidden">
           {visible.map((a) => (
-            <li key={a.id} className="border border-line bg-white p-4">
+            <li key={a.id} className="rounded-xl border border-line bg-white p-4">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <div className="font-semibold">{a.name}</div>
@@ -289,7 +289,7 @@ export default function ProductConsole() {
         </ul>
 
         {visible.length === 0 && (
-          <p className="mt-5 border border-line bg-white p-6 text-muted">
+          <p className="mt-5 rounded-xl border border-line bg-white p-6 text-muted">
             {list.length === 0 ? `No admins yet. Invite the first admin for ${product.name} above.` : 'No admins match. Clear the search or choose another status.'}
           </p>
         )}
@@ -297,8 +297,8 @@ export default function ProductConsole() {
 
       <section className="mt-12">
         <h2 className="font-serif text-2xl font-medium tracking-tight">Recent activity</h2>
-        {events.length === 0 && <p className="mt-5 border border-line bg-white p-6 text-muted">No activity yet.</p>}
-        <ul className={`m-0 mt-5 list-none border border-line bg-white p-0 ${events.length === 0 ? 'hidden' : ''}`}>
+        {events.length === 0 && <p className="mt-5 rounded-xl border border-line bg-white p-6 text-muted">No activity yet.</p>}
+        <ul className={`m-0 mt-5 list-none rounded-xl border border-line bg-white p-0 ${events.length === 0 ? 'hidden' : ''}`}>
           {events.map((e) => (
             <li key={e.id} className="flex items-center justify-between gap-4 border-b border-line px-5 py-3.5 text-[15px] last:border-b-0">
               <span>{e.text}</span>
@@ -310,7 +310,7 @@ export default function ProductConsole() {
 
       {confirming && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/60 p-5" role="dialog" aria-modal="true" aria-labelledby="deact-title">
-          <div className="w-full max-w-md border border-line bg-white p-7">
+          <div className="w-full max-w-md rounded-xl border border-line bg-white p-7">
             <div className="flex items-start justify-between gap-4">
               <h2 id="deact-title" className="font-serif text-2xl font-medium">Deactivate {confirming.name}?</h2>
               <button type="button" aria-label="Close" onClick={() => setConfirming(null)} className="text-muted hover:text-ink">
@@ -329,7 +329,7 @@ export default function ProductConsole() {
               >
                 Deactivate
               </button>
-              <button type="button" onClick={() => setConfirming(null)} className="border border-line px-6 py-3 text-sm font-semibold hover:border-primary">
+              <button type="button" onClick={() => setConfirming(null)} className="rounded-lg border border-line px-6 py-3 text-sm font-semibold hover:border-primary">
                 Cancel
               </button>
             </div>

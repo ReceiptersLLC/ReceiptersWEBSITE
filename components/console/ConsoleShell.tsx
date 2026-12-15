@@ -18,7 +18,7 @@ export default function ConsoleShell({ owner, children }: { owner: string; child
   };
 
   return (
-    <div className="min-h-screen bg-mist text-ink">
+    <div className="console-rounded min-h-screen bg-mist text-ink">
       <header className="bg-primary-depth text-white">
         <div className="flex h-16 items-center justify-between gap-4 px-5 sm:px-6">
           <Link href="/console" className="flex items-center gap-3">
@@ -45,17 +45,17 @@ export default function ConsoleShell({ owner, children }: { owner: string; child
 
       <div className="flex gap-8 px-5 py-6 sm:px-6 lg:py-8">
         <nav aria-label="Products" className="hidden w-52 shrink-0 lg:block">
-          <h2 className="border-b-2 border-line pb-3 font-serif text-2xl font-medium tracking-tight">Products</h2>
-          <ul className="m-0 mt-2 list-none p-0">
+          <h2 className="pb-1 font-serif text-2xl font-medium tracking-tight">Products</h2>
+          <ul className="m-0 mt-4 list-none space-y-2 p-0">
             {consoleProducts.map((p) => {
               const href = `/console/${p.slug}`;
               const active = pathname === `/console/${p.slug}`;
-              const cls = `flex items-center gap-3 border-b border-line py-2.5 text-[15px] font-semibold transition-colors ${active ? 'text-ink' : 'text-ink hover:text-primary'}`;
+              const cls = `flex items-center gap-3 rounded-xl border bg-white px-3 py-2.5 text-[15px] font-semibold transition-colors ${active ? 'border-primary text-ink shadow-[0_8px_20px_-14px_rgba(14,20,51,0.45)]' : 'border-line text-ink hover:border-primary/50 hover:text-primary'}`;
               const inner = (
                 <>
                   <ProductLogo product={p} size={30} />
                   <span className="min-w-0 flex-1">
-                    <span className={`inline-block max-w-full truncate align-middle ${active ? 'bg-primary px-2 py-0.5 text-white' : ''}`}>{p.name}</span>
+                    <span className={`inline-block max-w-full truncate align-middle ${active ? 'rounded-md bg-primary px-2 py-0.5 text-white' : ''}`}>{p.name}</span>
                   </span>
                 </>
               );
