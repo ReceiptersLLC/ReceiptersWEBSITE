@@ -207,14 +207,9 @@ export default function Navigator() {
                   {t("navbar.button.signOut")}
                 </button>
               ) : (
-                <>
-                  <Link href="/login" className="px-3 py-2 text-[15px] font-semibold text-ink hover:text-primary xl:text-[17px]">
-                    {t("navbar.button.login")}
-                  </Link>
-                  <Link href="/signup" className="px-3 py-2 text-[15px] font-semibold text-ink hover:text-primary xl:text-[17px]">
-                    {t("navbar.button.signUp")}
-                  </Link>
-                </>
+                <Link href="/login" className="px-3 py-2 text-[15px] font-semibold text-ink hover:text-primary xl:text-[17px]">
+                  {t("navbar.button.login")}
+                </Link>
               )}
             </div>
 
@@ -271,14 +266,9 @@ export default function Navigator() {
                     {t("navbar.button.signOut")}
                   </button>
                 ) : (
-                  <>
-                    <Link href="/login" className="border border-ink px-4 py-3 text-center text-sm font-semibold text-ink">
-                      {t("navbar.button.login")}
-                    </Link>
-                    <Link href="/signup" className="border border-ink px-4 py-3 text-center text-sm font-semibold text-ink">
-                      {t("navbar.button.signUp")}
-                    </Link>
-                  </>
+                  <Link href="/login" className="col-span-2 border border-ink px-4 py-3 text-center text-sm font-semibold text-ink">
+                    {t("navbar.button.login")}
+                  </Link>
                 )}
               </div>
             </div>
