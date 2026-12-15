@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
-import { seedActivity, seedAdmins, type AccountStatus, type ActivityEvent, type AdminAccount } from '@/lib/console/data';
+import { type AccountStatus, type ActivityEvent, type AdminAccount } from '@/lib/console/data';
 
 type NewAdmin = { name: string; email: string; businessId: string; role: AdminAccount['role'] };
 
@@ -17,8 +17,8 @@ const ConsoleContext = createContext<ConsoleState | null>(null);
 const verb: Record<AccountStatus, string> = { active: 'activated', paused: 'paused', deactivated: 'deactivated', invited: 'invited' };
 
 export function ConsoleProvider({ children }: { children: ReactNode }) {
-  const [admins, setAdmins] = useState<AdminAccount[]>(seedAdmins);
-  const [activity, setActivity] = useState<ActivityEvent[]>(seedActivity);
+  const [admins, setAdmins] = useState<AdminAccount[]>([]);
+  const [activity, setActivity] = useState<ActivityEvent[]>([]);
 
   const log = useCallback((product: string, text: string) => {
     setActivity((prev) => [{ id: `${product}-${Date.now()}-${prev.length}`, product, text, minutesAgo: 0 }, ...prev]);

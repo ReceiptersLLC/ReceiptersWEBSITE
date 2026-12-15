@@ -61,7 +61,7 @@ export default function ConsoleHome() {
               )}
 
               <div className="flex items-center justify-between gap-6 lg:w-[26%] lg:justify-end">
-                {!external && <span className="text-sm text-muted">Active {timeAgo(recent)}</span>}
+                {!external && <span className="text-sm text-muted">{recent === null ? 'No activity yet' : `Active ${timeAgo(recent)}`}</span>}
                 <span className="flex shrink-0 items-center gap-1.5 text-sm font-semibold text-primary">
                   {external ? 'Open console' : 'Manage'}
                   {external ? (

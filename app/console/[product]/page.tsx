@@ -303,13 +303,16 @@ export default function ProductConsole() {
         </ul>
 
         {visible.length === 0 && (
-          <p className="mt-5 border border-line bg-white p-6 text-muted">No admins match. Clear the search or choose another status.</p>
+          <p className="mt-5 border border-line bg-white p-6 text-muted">
+            {list.length === 0 ? `No admins yet. Invite the first admin for ${product.name} above.` : 'No admins match. Clear the search or choose another status.'}
+          </p>
         )}
       </section>
 
       <section className="mt-12">
         <h2 className="font-serif text-2xl font-medium tracking-tight">Recent activity</h2>
-        <ul className="m-0 mt-5 list-none border border-line bg-white p-0">
+        {events.length === 0 && <p className="mt-5 border border-line bg-white p-6 text-muted">No activity yet.</p>}
+        <ul className={`m-0 mt-5 list-none border border-line bg-white p-0 ${events.length === 0 ? 'hidden' : ''}`}>
           {events.map((e) => (
             <li key={e.id} className="flex items-center justify-between gap-4 border-b border-line px-5 py-3.5 text-[15px] last:border-b-0">
               <span>{e.text}</span>

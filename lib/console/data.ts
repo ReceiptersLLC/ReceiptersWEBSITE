@@ -1,4 +1,4 @@
-// Sample data for the owners console preview. Replace with the real API when it exists.
+// Products shown in the owners console. Admin accounts start empty: there is no stored data yet.
 
 export type AccountStatus = 'active' | 'paused' | 'deactivated' | 'invited';
 
@@ -58,46 +58,6 @@ export const consoleProducts: ConsoleProduct[] = [
     logo: '/img/products/bodacop.svg',
   },
 ];
-
-const prefix: Record<string, string> = {
-  'receipters-app': 'RA',
-  bodapos: 'BP',
-  linearpos: 'LP',
-  chomapos: 'CP',
-  'chomapos-plus': 'CX',
-  nairopos: 'NP',
-  fursapay: 'FP',
-  shahidibox: 'SB',
-  bodacop: 'BC',
-};
-
-const people: Array<[string, string, 'Owner' | 'Admin', AccountStatus, number | null]> = [
-  ['Amina Wanjiru', 'amina.wanjiru', 'Owner', 'active', 14],
-  ['Brian Otieno', 'brian.otieno', 'Admin', 'active', 190],
-  ['Chipo Mwansa', 'chipo.mwansa', 'Admin', 'paused', 4300],
-  ['Daniel Kimani', 'daniel.kimani', 'Admin', 'active', 1500],
-  ['Esther Njeri', 'esther.njeri', 'Admin', 'deactivated', 21000],
-  ['Farid Hassan', 'farid.hassan', 'Admin', 'active', null],
-];
-
-export const seedAdmins: AdminAccount[] = consoleProducts.flatMap((p, pi) =>
-  people.slice(0, 3 + (pi % 4)).map(([name, local, role, status, minutes], i) => ({
-    id: `${p.slug}-${i + 1}`,
-    product: p.slug,
-    name,
-    email: `${local}@example.com`,
-    businessId: `${prefix[p.slug]}-${10400 + pi * 37 + Math.floor(i / 2) * 11}`,
-    role,
-    status: pi % 3 === 2 && i === 1 ? 'paused' : status,
-    lastActiveMinutes: minutes === null ? null : minutes + pi * 25,
-  }))
-);
-
-export const seedActivity: ActivityEvent[] = consoleProducts.flatMap((p, pi) => [
-  { id: `${p.slug}-e1`, product: p.slug, text: 'Brian Otieno signed in', minutesAgo: 190 + pi * 25 },
-  { id: `${p.slug}-e2`, product: p.slug, text: 'Daniel Kimani changed a business setting', minutesAgo: 1500 + pi * 25 },
-  { id: `${p.slug}-e3`, product: p.slug, text: 'Chipo Mwansa was paused by an owner', minutesAgo: 4300 + pi * 25 },
-]);
 
 export function timeAgo(minutes: number | null): string {
   if (minutes === null) return 'Never';
