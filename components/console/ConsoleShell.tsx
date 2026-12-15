@@ -40,8 +40,7 @@ export default function ConsoleShell({ owner, children }: { owner: string; child
 
       <div role="note" className="border-b border-line bg-white">
         <p className="mx-auto max-w-7xl px-5 py-2.5 text-sm text-muted sm:px-8">
-          <strong className="font-semibold text-ink">Sample data.</strong> The accounts below are examples and are not saved.
-          Invites are real: they email the person you invite.
+          Invites email the person you invite. Admin accounts are not stored yet, so this list empties when you reload the page.
         </p>
       </div>
 
