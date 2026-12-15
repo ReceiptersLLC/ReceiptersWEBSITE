@@ -2,8 +2,8 @@
 
 import { useMemo, useState, type FormEvent } from 'react';
 import Link from 'next/link';
-import { useParams, useRouter } from 'next/navigation';
-import { ArrowLeft, ExternalLink, Pause, Play, Search, UserPlus, UserX, X } from 'lucide-react';
+import { useParams } from 'next/navigation';
+import { ExternalLink, Pause, Play, Search, UserPlus, UserX, X } from 'lucide-react';
 import ProductLogo from '@/components/console/ProductLogo';
 import { useConsole } from '@/components/console/ConsoleProvider';
 import StatusBadge from '@/components/console/StatusBadge';
@@ -22,7 +22,6 @@ const input =
 
 export default function ProductConsole() {
   const { product: slug } = useParams<{ product: string }>();
-  const router = useRouter();
   const { admins, activity, setStatus, addAdmin } = useConsole();
   const product = consoleProducts.find((p) => p.slug === slug);
 
@@ -49,7 +48,7 @@ export default function ProductConsole() {
       <div>
         <h1 className="font-serif text-3xl font-medium">Product not found</h1>
         <Link href="/console" className="mt-4 inline-block font-semibold text-primary underline underline-offset-4">
-          Back to all products
+          Go to the console
         </Link>
       </div>
     );
@@ -142,29 +141,7 @@ export default function ProductConsole() {
 
   return (
     <div>
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <Link
-          href="/console"
-          className="inline-flex w-fit items-center gap-2 border border-line bg-white px-4 py-2.5 text-sm font-semibold text-primary transition-colors hover:border-primary hover:bg-primary hover:text-white"
-        >
-          <ArrowLeft className="size-4" aria-hidden="true" /> Back to all products
-        </Link>
-        <div className="flex items-center gap-3">
-          <label htmlFor="switch-product" className="text-sm font-semibold text-muted">Switch product</label>
-          <select
-            id="switch-product"
-            value={product.slug}
-            onChange={(e) => router.push(`/console/${e.target.value}`)}
-            className="border border-line bg-white px-3 py-2.5 text-sm font-semibold text-ink outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
-          >
-            {consoleProducts.map((p) => (
-              <option key={p.slug} value={p.slug}>{p.name}</option>
-            ))}
-          </select>
-        </div>
-      </div>
-
-      <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="flex items-center gap-4 font-serif text-3xl font-medium tracking-tight sm:text-4xl">
             <ProductLogo product={product} size={52} />
