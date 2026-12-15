@@ -75,19 +75,18 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex flex-col items-center px-4 py-6 sm:px-6 sm:py-8">
-      <div className="w-full max-w-md space-y-4">
-        <div className="flex items-center gap-4 sm:gap-6">
-          <button
-            type="button"
-            onClick={handleBack}
-            className="inline-flex shrink-0 items-center gap-1.5 text-base font-semibold text-primary hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-          >
-            <ArrowLeft className="size-5" strokeWidth={2.25} aria-hidden="true" />
-            {t('login.back')}
-          </button>
-          <h1 className="text-xl font-extrabold text-gray-900 sm:text-2xl">{t('login.title')}</h1>
-        </div>
+    <div className="mx-auto w-full max-w-7xl px-5 py-6 sm:px-8 sm:py-8">
+      <div className="relative">
+        <button
+          type="button"
+          onClick={handleBack}
+          className="inline-flex items-center gap-2 border-2 border-primary bg-white px-4 py-2 text-base font-semibold text-primary transition-colors hover:bg-primary hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:absolute lg:left-0 lg:top-0"
+        >
+          <ArrowLeft className="size-5" strokeWidth={2.25} aria-hidden="true" />
+          {t('login.back')}
+        </button>
+      <div className="mx-auto mt-4 w-full max-w-md space-y-4 lg:mt-0">
+        <h1 className="text-center text-2xl font-extrabold text-gray-900 lg:leading-[44px]">{t('login.title')}</h1>
 
         <div className="bg-white py-6 px-6 shadow rounded-lg sm:px-8">
           {!authAvailable && (
@@ -175,6 +174,7 @@ export default function LoginPage() {
           </div>
         </div>
       </div>
+    </div>
     </div>
   );
 }
