@@ -5,7 +5,7 @@ export default function ProductLogo({ product, size = 44 }: { product: ConsolePr
   const initials = product.name.replace(/[^A-Z]/g, '').slice(0, 2) || product.name.slice(0, 2).toUpperCase();
   return (
     <span
-      className="flex shrink-0 items-center justify-center border border-line bg-white"
+      className="flex shrink-0 items-center justify-center overflow-hidden rounded-lg border border-line bg-white"
       style={{ width: size, height: size }}
     >
       {product.logo ? (
