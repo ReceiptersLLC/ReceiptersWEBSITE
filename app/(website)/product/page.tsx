@@ -62,7 +62,7 @@ export default function Page() {
             <p className="mt-6 max-w-2xl text-[1.1rem] leading-[1.7] text-white/75">{t('product.hero.description')}</p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Link
-                href="/download"
+                href="/#get-the-app"
                 className="inline-flex items-center justify-center bg-white px-7 py-3.5 text-sm font-semibold text-ink transition-all hover:-translate-y-0.5 hover:bg-mist"
               >
                 {t('product.hero.button1')}
@@ -164,7 +164,7 @@ export default function Page() {
             <p className="mt-4 text-lg leading-relaxed text-white/80">{t('product.cta.description')}</p>
           </div>
           <Link
-            href="/download"
+            href="/#get-the-app"
             className="inline-flex shrink-0 items-center justify-center bg-white px-7 py-3.5 text-sm font-semibold text-primary transition-all hover:-translate-y-0.5 hover:bg-mist"
           >
             {t('product.cta.button')}
