@@ -49,24 +49,22 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       return;
     }
 
-    const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
-      if (currentUser) {
-        setUser(currentUser);
-        try {
-          const idToken = await currentUser.getIdToken();
-          await axios.post("/api/auth/login", { idToken });
-        } catch (err) {
-          console.error("Failed to sync session cookie on login:", err);
-        }
-      } else {
-        setUser(null);
-        try {
-          await axios.post("/api/auth/logout");
-        } catch (err) {
-          console.error("Failed to clear session cookie on logout:", err);
-        }
-      }
+    // Tracks whether someone was signed in, so a visitor who never signed in costs no server call.
+    let wasSignedIn = false;
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      // The page can render straight away; the session cookie is synced in the background.
+      setUser(currentUser);
       setLoading(false);
+      if (currentUser) {
+        wasSignedIn = true;
+        currentUser
+          .getIdToken()
+          .then((idToken) => axios.post("/api/auth/login", { idToken }))
+          .catch((err) => console.error("Failed to sync session cookie on login:", err));
+      } else if (wasSignedIn) {
+        wasSignedIn = false;
+        axios.post("/api/auth/logout").catch((err) => console.error("Failed to clear session cookie on logout:", err));
+      }
     });
 
     return () => unsubscribe();
