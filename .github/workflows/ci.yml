@@ -1,0 +1,31 @@
+# Checks every pull request by building the site the same way Amplify does (yarn install, yarn build).
+# The "build" check must pass before a pull request can merge, and pull requests set to auto-merge
+# merge themselves as soon as it passes. Amplify then deploys main automatically.
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: yarn
+      - name: Install
+        run: yarn install
+      - name: Build (type-checks the code)
+        run: yarn build
