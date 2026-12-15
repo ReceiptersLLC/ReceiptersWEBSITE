@@ -27,7 +27,7 @@ export default function LoginPage() {
     try {
       await login(email, password);
       toast.success(t('login.toast.success') || 'Logged in successfully!');
-      router.push('/download');
+      router.push('/login/verify');
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : t('login.toast.failed');
       toast.error(message);
@@ -44,7 +44,7 @@ export default function LoginPage() {
     try {
       await loginWithGoogle();
       toast.success('Logged in with Google!');
-      router.push('/download');
+      router.push('/login/verify');
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : 'Google login failed';
       toast.error(message);
