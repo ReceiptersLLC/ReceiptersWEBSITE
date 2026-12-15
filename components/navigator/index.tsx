@@ -25,6 +25,8 @@ export default function Navigator() {
   useEffect(() => {
     setConsoleSignedIn(/(?:^|;\s*)rc_console_hint=1(?:;|$)/.test(document.cookie));
   }, [pathname]);
+  // Receipters staff signed in to the website also get the link; /console still asks for its own sign-in if needed.
+  const showConsole = consoleSignedIn || Boolean(user?.email?.toLowerCase().endsWith("@receipters.com"));
 
   useEffect(() => {
     setMobileMenuOpen(false);
@@ -203,7 +205,7 @@ export default function Navigator() {
 
             {/* Account */}
             <div className="ml-2 hidden items-center gap-1 lg:flex xl:ml-3">
-              {consoleSignedIn && (
+              {showConsole && (
                 <Link
                   href="/console"
                   className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-[15px] font-semibold text-white hover:bg-ink xl:text-[17px]"
@@ -271,7 +273,7 @@ export default function Navigator() {
               <NavLink href="/contact" label={t("navbar.link.contact")} active={isActive("/contact")} mobile />
 
               <div className="mb-2 mt-3 grid grid-cols-2 gap-3 border-t border-line pt-4">
-                {consoleSignedIn && (
+                {showConsole && (
                   <Link href="/console" className="col-span-2 inline-flex items-center justify-center gap-2 bg-primary px-4 py-3 text-sm font-semibold text-white">
                     <LayoutDashboard className="size-4" aria-hidden="true" />
                     Owners console
