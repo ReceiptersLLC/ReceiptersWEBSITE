@@ -1,0 +1,22 @@
+# Keeps receipters.com's server warm. The site renders every page on request (the security policy
+# needs a fresh nonce each time), and after a few idle minutes the first visitor waited about 3 seconds
+# while the server started. A request every 5 minutes keeps it ready.
+name: Keep site warm
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Request the home and login pages
+        run: |
+          for path in / /login; do
+            curl -s -o /dev/null -w "$path %{http_code} %{time_total}s\n" --max-time 30 "https://www.receipters.com$path" || true
+          done
