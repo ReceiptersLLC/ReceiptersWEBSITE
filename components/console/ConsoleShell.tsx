@@ -4,7 +4,6 @@ import type { ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { ExternalLink } from 'lucide-react';
 import ProductLogo from '@/components/console/ProductLogo';
 import { consoleProducts } from '@/lib/console/data';
 
@@ -54,23 +53,18 @@ export default function ConsoleShell({ owner, children }: { owner: string; child
           </Link>
           <ul className="m-0 mt-2 list-none p-0">
             {consoleProducts.map((p) => {
-              const href = p.externalConsoleUrl ?? `/console/${p.slug}`;
+              const href = `/console/${p.slug}`;
               const active = pathname === `/console/${p.slug}`;
               const cls = `flex items-center gap-3 border-b border-line py-2.5 text-[15px] font-semibold transition-colors ${active ? 'text-primary' : 'text-ink hover:text-primary'}`;
               const inner = (
                 <>
                   <ProductLogo product={p} size={30} />
                   <span className={`min-w-0 flex-1 truncate ${active ? 'underline decoration-2 underline-offset-4' : ''}`}>{p.name}</span>
-                  {p.externalConsoleUrl && <ExternalLink className="size-3.5 text-muted" aria-label="Opens in a new tab" />}
                 </>
               );
               return (
                 <li key={p.slug}>
-                  {p.externalConsoleUrl ? (
-                    <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>{inner}</a>
-                  ) : (
-                    <Link href={href} aria-current={active ? 'page' : undefined} className={cls}>{inner}</Link>
-                  )}
+                  <Link href={href} aria-current={active ? 'page' : undefined} className={cls}>{inner}</Link>
                 </li>
               );
             })}

@@ -55,25 +55,27 @@ export default function ProductConsole() {
   }
 
   if (product.externalConsoleUrl) {
+    // Shown here, in the console, so owners never leave it. The product's own sign-in runs inside the frame.
     return (
-      <div>
-        <Link href="/console" className="inline-flex w-fit items-center gap-2 border border-line bg-white px-4 py-2.5 text-sm font-semibold text-primary transition-colors hover:border-primary hover:bg-primary hover:text-white">
-          <ArrowLeft className="size-4" aria-hidden="true" /> Back to all products
-        </Link>
-        <div className="mt-8 max-w-xl border border-line bg-white p-8">
-          <h1 className="font-serif text-3xl font-medium tracking-tight">{product.name} has its own console</h1>
-          <p className="mt-3 text-[15px] leading-relaxed text-muted">
-            Owners and admins for {product.name} are managed in its own owner console. It opens in a new tab.
-          </p>
+      <div className="flex h-[calc(100vh-11rem)] min-h-[560px] flex-col">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+          <h1 className="font-serif text-2xl font-medium tracking-tight">{product.name} console</h1>
           <a
             href={product.externalConsoleUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-6 inline-flex items-center gap-2 bg-primary px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-ink"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
           >
-            Open {product.name} console <ExternalLink className="size-4" aria-hidden="true" />
+            Open in a new tab <ExternalLink className="size-4" aria-hidden="true" />
           </a>
         </div>
+        <iframe
+          key={product.slug}
+          src={product.externalConsoleUrl}
+          title={`${product.name} owner console`}
+          className="w-full flex-1 border border-line bg-white"
+          referrerPolicy="strict-origin-when-cross-origin"
+        />
       </div>
     );
   }
