@@ -164,7 +164,7 @@ export default function Navigator() {
             </Link>
 
             {/* Desktop navigation */}
-            <div className="hidden items-stretch self-stretch lg:flex">
+            <div className="ml-auto hidden items-stretch self-stretch lg:flex">
               <NavLink href="/" label={t("navbar.link.home")} active={isActive("/")} />
               <NavLink href="/about" label={t("navbar.link.about")} active={isActive("/about")} />
               <Dropdown
@@ -197,7 +197,7 @@ export default function Navigator() {
             </div>
 
             {/* Account */}
-            <div className="hidden items-center gap-1 lg:flex">
+            <div className="ml-2 hidden items-center gap-1 lg:flex xl:ml-3">
               {user ? (
                 <button
                   type="button"
@@ -302,10 +302,10 @@ function Dropdown({
         aria-haspopup="true"
         onClick={onToggle}
         className={`flex items-center gap-1 px-3 text-[15px] font-semibold transition-colors xl:px-4 xl:text-[17px] ${
-          active ? "bg-primary text-white" : open ? "bg-white/60 text-ink" : "text-ink hover:bg-white/50"
+          active ? "text-primary" : open ? "bg-white/60 text-ink" : "text-ink hover:bg-white/50"
         }`}
       >
-        <span>{label}</span>
+        <span className={active ? "underline decoration-2 underline-offset-8" : ""}>{label}</span>
         <ChevronDown size={17} className={`transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true" />
       </button>
       {open && (
@@ -388,7 +388,7 @@ function NavLink({
       <Link
         href={href}
         className={`block px-3 py-3 text-base font-semibold ${
-          active ? "bg-primary text-white" : "text-ink"
+          active ? "text-primary underline decoration-2 underline-offset-8" : "text-ink"
         }`}
       >
         {label}
@@ -399,7 +399,7 @@ function NavLink({
     <Link
       href={href}
       className={`flex items-center px-3 text-[15px] font-semibold transition-colors xl:px-4 xl:text-[17px] ${
-        active ? "bg-primary text-white" : "text-ink hover:bg-white/50"
+        active ? "text-primary underline decoration-2 underline-offset-8" : "text-ink hover:bg-white/50"
       }`}
     >
       {label}
