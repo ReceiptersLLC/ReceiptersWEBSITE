@@ -75,28 +75,27 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
-      <div className="w-full max-w-md space-y-8">
+    <div className="mx-auto w-full max-w-7xl px-5 py-6 sm:px-8 sm:py-8">
+      <div className="relative">
         <button
           type="button"
           onClick={handleBack}
-          className="inline-flex items-center gap-2 border-2 border-primary bg-white px-5 py-3 text-base font-semibold text-primary transition-colors hover:bg-primary hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="inline-flex items-center gap-2 border-2 border-primary bg-white px-4 py-2 text-base font-semibold text-primary transition-colors hover:bg-primary hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:absolute lg:left-0 lg:top-0"
         >
           <ArrowLeft className="size-5" strokeWidth={2.25} aria-hidden="true" />
           {t('login.back')}
         </button>
-        <div>
-          <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">{t('login.title')}</h2>
-        </div>
+      <div className="mx-auto mt-4 w-full max-w-md space-y-4 lg:mt-0">
+        <h1 className="text-center text-2xl font-extrabold text-gray-900 lg:leading-[44px]">{t('login.title')}</h1>
 
-        <div className="bg-white py-8 px-6 shadow rounded-lg sm:px-8">
+        <div className="bg-white py-6 px-6 shadow rounded-lg sm:px-8">
           {!authAvailable && (
             <div role="alert" className="mb-6 rounded-md border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
               Sign-in is temporarily unavailable on the website. Please use the Receipters app
               {' '}(<a href="/download" className="font-medium underline">download it here</a>).
             </div>
           )}
-          <div className="space-y-3 mb-6">
+          <div className="mb-4">
             <button
               onClick={handleGoogleLogin}
               disabled={oauthLoading.google}
@@ -116,7 +115,7 @@ export default function LoginPage() {
             </button>
           </div>
 
-          <div className="relative mb-6">
+          <div className="relative mb-4">
             <div className="absolute inset-0 flex items-center">
               <div className="w-full border-t border-gray-300" />
             </div>
@@ -125,8 +124,8 @@ export default function LoginPage() {
             </div>
           </div>
 
-          <form method="post" className="space-y-6" onSubmit={handleLogin}>
-            <div className="space-y-4">
+          <form method="post" onSubmit={handleLogin}>
+            <div className="space-y-3">
               <TextInput
                 name="email"
                 label={t('login.emailLabel')}
@@ -161,13 +160,13 @@ export default function LoginPage() {
                 </Link>
               </div>
               {error && <div className="text-red-500 text-sm text-center">{error}</div>}
-              <Button type="submit" disabled={loading}>
+              <Button type="submit" disabled={loading} className="w-full">
                 {loading ? t('login.button.signingIn') : t('login.button.signIn')}
               </Button>
             </div>
           </form>
 
-          <div className="mt-4 text-center text-sm text-gray-600">
+          <div className="mt-3 text-center text-sm text-gray-600">
             {t('login.dontHaveAccount')}{' '}
             <a href="/signup" className="text-indigo-600 hover:text-indigo-500 font-medium">
               {t('login.signUp')}
@@ -175,6 +174,7 @@ export default function LoginPage() {
           </div>
         </div>
       </div>
+    </div>
     </div>
   );
 }
