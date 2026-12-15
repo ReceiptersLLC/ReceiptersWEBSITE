@@ -12,6 +12,7 @@ import { ArrowLeft } from 'lucide-react';
 export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [remember, setRemember] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [oauthLoading, setOauthLoading] = useState({ google: false });
@@ -25,7 +26,7 @@ export default function LoginPage() {
     setLoading(true);
 
     try {
-      await login(email, password);
+      await login(email, password, remember);
       toast.success(t('login.toast.success') || 'Logged in successfully!');
       router.push('/login/verify');
     } catch (err: unknown) {
@@ -128,6 +129,7 @@ export default function LoginPage() {
                 name="email"
                 label={t('login.emailLabel')}
                 type="email"
+                autoComplete="username"
                 value={email}
                 onTextChange={setEmail}
                 required
@@ -136,10 +138,21 @@ export default function LoginPage() {
                 name="password"
                 label={t('login.passwordLabel')}
                 type="password"
+                autoComplete="current-password"
                 value={password}
                 onTextChange={setPassword}
                 required
               />
+              <label className="flex items-center gap-2 text-sm text-gray-700">
+                <input
+                  type="checkbox"
+                  name="remember"
+                  checked={remember}
+                  onChange={(e) => setRemember(e.target.checked)}
+                  className="size-4 accent-primary"
+                />
+                {t('login.rememberMe', 'Remember me')}
+              </label>
               {error && <div className="text-red-500 text-sm text-center">{error}</div>}
               <Button type="submit" disabled={loading}>
                 {loading ? t('login.button.signingIn') : t('login.button.signIn')}

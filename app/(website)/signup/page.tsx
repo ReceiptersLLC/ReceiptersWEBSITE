@@ -114,9 +114,9 @@ export default function SignupPage() {
               <TextInput name="firstName" label={t('signup.firstName')} value={firstName} onTextChange={setFirstName} required />
               <TextInput name="middleName" label={t('signup.middleName')} value={middleName} onTextChange={setMiddleName} />
               <TextInput name="lastName" label={t('signup.lastName')} value={lastName} onTextChange={setLastName} required />
-              <TextInput name="email" label={t('signup.email')} type="email" value={email} onTextChange={setEmail} required />
+              <TextInput name="email" label={t('signup.email')} type="email" autoComplete="email" value={email} onTextChange={setEmail} required />
               <TextInput name="phoneNumber" label={t('signup.phoneNumber')} type="tel" value={phoneNumber} onTextChange={setPhoneNumber} required />
-              <TextInput name="password" label={t('signup.password')} type="password" value={password} onTextChange={setPassword} required />
+              <TextInput name="password" label={t('signup.password')} type="password" autoComplete="new-password" value={password} onTextChange={setPassword} required />
             </div>
             <Button type="submit" disabled={loading}>
               {loading ? t('signup.button.signingUp') : t('signup.button.signUp')}

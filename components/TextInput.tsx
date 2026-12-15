@@ -5,6 +5,7 @@ import {
   useRef,
   useEffect, Ref,
 } from "react";
+import { Eye, EyeOff } from "lucide-react";
 
 export default function TextInput({
                                     labelClassName,
@@ -82,7 +83,7 @@ export default function TextInput({
     <div className={`mb-4 ${className}`}>
       {label && (
         <label
-          htmlFor={name ?? "email-address"}
+          htmlFor={id ?? name}
           className={`block mb-1.5 text-sm font-semibold text-gray-800 ${labelClassName}`}
         >
           {label}
@@ -134,7 +135,7 @@ export default function TextInput({
           </div>
         ) : (
           <input
-            id={id ?? "email-address"}
+            id={id ?? name}
             name={name}
             disabled={disabled}
             value={value}
@@ -148,7 +149,7 @@ export default function TextInput({
             readOnly={readOnly}
             className={`text-base border-[1px] border-black rounded-lg focus:!ring-primary focus:!border-primary block w-full ${
               icon && "pl-10"
-            } p-2.5 text-black placeholder-gray-600 ${
+            } p-2.5 ${type === "password" ? "pr-11" : ""} text-black placeholder-gray-600 ${
               isError && "bg-red-50 border-[1px] border-red-500 text-red-900"
             } ${inputClassName}`}
             placeholder={placeholder}
@@ -159,9 +160,11 @@ export default function TextInput({
           <button
             type="button"
             onClick={changeType}
-            className={`material-icons-round absolute right-2 inset-y-0 text-white`}
+            aria-label={defaultType === "password" ? "Show password" : "Hide password"}
+            aria-pressed={defaultType !== "password"}
+            className="absolute inset-y-0 right-0 flex items-center px-3 text-gray-500 hover:text-gray-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
           >
-            {defaultType == "password" ? "visibility" : "visibility_off"}
+            {defaultType === "password" ? <Eye className="size-5" aria-hidden="true" /> : <EyeOff className="size-5" aria-hidden="true" />}
           </button>
         )}
       </div>
