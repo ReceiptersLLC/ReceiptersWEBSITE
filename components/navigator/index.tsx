@@ -3,7 +3,7 @@ import { usePathname } from "next/navigation";
 import { useState, useEffect, useRef, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ChevronDown, LayoutDashboard, Menu, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { productHref, productsFor, serviceRequestHref, services } from "@/lib/siteLinks";
 import { useRegion } from "@/components/RegionProvider";
@@ -16,10 +16,15 @@ type MenuKey = "product" | "services" | "blogs" | null;
 export default function Navigator() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<MenuKey>(null);
+  // Set by the owners console when someone signs in to it (lib/console/auth.ts), so they can get back to it.
+  const [consoleSignedIn, setConsoleSignedIn] = useState(false);
   const pathname = usePathname();
   const { t, i18n: i18nInstance } = useTranslation("common");
   const navRef = useRef<HTMLDivElement>(null);
   const { user, logout } = useAuth();
+  useEffect(() => {
+    setConsoleSignedIn(/(?:^|;\s*)rc_console_hint=1(?:;|$)/.test(document.cookie));
+  }, [pathname]);
 
   useEffect(() => {
     setMobileMenuOpen(false);
@@ -198,6 +203,15 @@ export default function Navigator() {
 
             {/* Account */}
             <div className="ml-2 hidden items-center gap-1 lg:flex xl:ml-3">
+              {consoleSignedIn && (
+                <Link
+                  href="/console"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-[15px] font-semibold text-white hover:bg-ink xl:text-[17px]"
+                >
+                  <LayoutDashboard className="size-4" aria-hidden="true" />
+                  Console
+                </Link>
+              )}
               {user ? (
                 <button
                   type="button"
@@ -257,6 +271,12 @@ export default function Navigator() {
               <NavLink href="/contact" label={t("navbar.link.contact")} active={isActive("/contact")} mobile />
 
               <div className="mb-2 mt-3 grid grid-cols-2 gap-3 border-t border-line pt-4">
+                {consoleSignedIn && (
+                  <Link href="/console" className="col-span-2 inline-flex items-center justify-center gap-2 bg-primary px-4 py-3 text-sm font-semibold text-white">
+                    <LayoutDashboard className="size-4" aria-hidden="true" />
+                    Owners console
+                  </Link>
+                )}
                 {user ? (
                   <button
                     type="button"

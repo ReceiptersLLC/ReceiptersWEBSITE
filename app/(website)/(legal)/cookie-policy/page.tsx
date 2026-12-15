@@ -14,6 +14,8 @@ const sections = [
 
 const rows = [
   { name: 'session', purpose: 'Keeps you signed in after you log in.', category: 'Necessary', duration: '5 days' },
+  { name: 'rc_console', purpose: 'Keeps Receipters staff signed in to the owners console.', category: 'Necessary', duration: '8 hours' },
+  { name: 'rc_console_hint', purpose: 'Shows the Console link in the menu while you are signed in to the owners console. It holds no personal data.', category: 'Necessary', duration: '8 hours' },
   { name: 'rc_consent', purpose: 'Remembers the cookie choices you made on this site.', category: 'Necessary', duration: '6 months' },
   { name: 'rc_lang', purpose: 'Remembers the language you selected.', category: 'Preferences', duration: '1 year' },
 ];
