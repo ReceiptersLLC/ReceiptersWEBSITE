@@ -8,6 +8,9 @@ import {
   User,
   GoogleAuthProvider,
   signInWithPopup,
+  setPersistence,
+  browserLocalPersistence,
+  browserSessionPersistence,
 } from "firebase/auth";
 import { auth, db } from "@/lib/firebase";
 import { doc, getDoc, setDoc } from "firebase/firestore";
@@ -18,7 +21,8 @@ interface AuthContextType {
   loading: boolean;
   /** False when the Firebase client config is missing, so sign-in cannot work. */
   authAvailable: boolean;
-  login: (email: string, password: string) => Promise<void>;
+  /** remember: stay signed in after the browser closes (default true). */
+  login: (email: string, password: string, remember?: boolean) => Promise<void>;
   signUp: (payload: Record<string, string>) => Promise<void>;
   loginWithGoogle: () => Promise<void>;
   logout: () => Promise<void>;
@@ -70,8 +74,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return () => unsubscribe();
   }, []);
 
-  const login = async (email: string, password: string) => {
+  const login = async (email: string, password: string, remember = true) => {
     assertAuthAvailable();
+    await setPersistence(auth, remember ? browserLocalPersistence : browserSessionPersistence);
     await signInWithEmailAndPassword(auth, email, password);
   };
 
