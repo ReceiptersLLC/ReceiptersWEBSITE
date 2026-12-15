@@ -3,7 +3,7 @@ import { usePathname } from "next/navigation";
 import { useState, useEffect, useRef, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronDown, LayoutDashboard, Menu, X } from "lucide-react";
+import { ChevronDown, LayoutDashboard, Menu, UserRound, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { productHref, productsFor, serviceRequestHref, services } from "@/lib/siteLinks";
 import { useRegion } from "@/components/RegionProvider";
@@ -214,6 +214,17 @@ export default function Navigator() {
                   Console
                 </Link>
               )}
+              {user && (
+                <Link
+                  href="/download"
+                  className={`inline-flex items-center gap-1.5 px-3 py-2 text-[15px] font-semibold xl:text-[17px] ${
+                    pathname === "/download" ? "text-primary underline decoration-2 underline-offset-8" : "text-ink hover:text-primary"
+                  }`}
+                >
+                  <UserRound className="size-4" aria-hidden="true" />
+                  My account
+                </Link>
+              )}
               {user ? (
                 <button
                   type="button"
@@ -277,6 +288,12 @@ export default function Navigator() {
                   <Link href="/console" className="col-span-2 inline-flex items-center justify-center gap-2 bg-primary px-4 py-3 text-sm font-semibold text-white">
                     <LayoutDashboard className="size-4" aria-hidden="true" />
                     Owners console
+                  </Link>
+                )}
+                {user && (
+                  <Link href="/download" className="col-span-2 inline-flex items-center justify-center gap-2 border border-ink px-4 py-3 text-sm font-semibold text-ink">
+                    <UserRound className="size-4" aria-hidden="true" />
+                    My account
                   </Link>
                 )}
                 {user ? (
