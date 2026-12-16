@@ -47,7 +47,12 @@ export default function Footer() {
     { id: 0, name: t("navbar.allServices"), url: "/services" },
     ...services.map((service, i) => ({ id: i + 1, name: t(service.titleKey), url: serviceRequestHref(service.slug) })),
   ];
-  const platformLinks = platformItems.map((link) => ({ ...link, name: t(link.name) }));
+  const platformLinks = [
+    ...platformItems.map((link) => ({ ...link, name: t(link.name) })),
+    // Receipters web apps on their own addresses (brand names, not translated)
+    { id: 8, name: "eTIMS Hub", url: "https://etims.receipters.com" },
+    { id: 9, name: "Receipters Sign", url: "https://sign.receipters.com" },
+  ];
   const companyLinks = companyItems.map((link) => ({ ...link, name: t(link.name) }));
 
   return (

@@ -66,6 +66,14 @@ export const consoleProducts: ConsoleProduct[] = [
   },
 ];
 
+/** Receipters web apps that live on their own addresses. The console links to them so nobody has to remember the URLs. */
+export type WebApp = { name: string; url: string; host: string; description: string };
+
+export const webApps: WebApp[] = [
+  { name: 'eTIMS Hub', url: 'https://etims.receipters.com', host: 'etims.receipters.com', description: 'KRA eTIMS connection for every product' },
+  { name: 'Receipters Sign', url: 'https://sign.receipters.com', host: 'sign.receipters.com', description: 'Send documents for e-signature' },
+];
+
 export function timeAgo(minutes: number | null): string {
   if (minutes === null) return 'Never';
   if (minutes < 1) return 'Just now';

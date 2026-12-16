@@ -5,7 +5,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import ProductLogo from '@/components/console/ProductLogo';
-import { consoleProducts } from '@/lib/console/data';
+import { ExternalLink } from 'lucide-react';
+import { consoleProducts, webApps } from '@/lib/console/data';
 
 /** Frame for every signed-in console page. The console is its own space, so it carries no marketing navigation. */
 export default function ConsoleShell({ owner, children }: { owner: string; children: ReactNode }) {
@@ -45,7 +46,30 @@ export default function ConsoleShell({ owner, children }: { owner: string; child
 
       <div className="flex gap-8 px-5 py-6 sm:px-6 lg:py-8">
         <nav aria-label="Products" className="hidden w-52 shrink-0 lg:block">
-          <h2 className="pb-1 font-serif text-2xl font-medium tracking-tight">Products</h2>
+          <h2 className="pb-1 font-serif text-2xl font-medium tracking-tight">Your apps</h2>
+          <ul className="m-0 mt-4 list-none space-y-2 p-0">
+            {webApps.map((a) => (
+              <li key={a.url}>
+                <a
+                  href={a.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group block rounded-xl border border-line bg-white px-3 py-2.5 transition-colors hover:border-primary/50"
+                >
+                  <span className="flex items-center gap-3 text-[15px] font-semibold text-ink group-hover:text-primary">
+                    <span className="relative block size-[30px] shrink-0 rounded-md border border-line bg-white p-1">
+                      <Image src="/img/logo.svg" alt="" fill className="object-contain p-1" />
+                    </span>
+                    <span className="min-w-0 flex-1">{a.name}</span>
+                    <ExternalLink className="size-3.5 shrink-0 text-muted group-hover:text-primary" aria-hidden="true" />
+                  </span>
+                  <span className="mt-1 block truncate pl-[42px] text-xs text-muted">{a.host}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <h2 className="mt-8 pb-1 font-serif text-2xl font-medium tracking-tight">Products</h2>
           <ul className="m-0 mt-4 list-none space-y-2 p-0">
             {consoleProducts.map((p) => {
               const href = `/console/${p.slug}`;
@@ -66,6 +90,7 @@ export default function ConsoleShell({ owner, children }: { owner: string; child
               );
             })}
           </ul>
+
         </nav>
         <main className="min-w-0 flex-1">
           {/* Phones and tablets have no Products list, so they choose the product here. */}
@@ -81,6 +106,21 @@ export default function ConsoleShell({ owner, children }: { owner: string; child
                 <option key={p.slug} value={p.slug}>{p.name}</option>
               ))}
             </select>
+          </div>
+          {/* Phones and tablets: the web apps sit in one row above the page. */}
+          <div className="mb-5 flex flex-wrap gap-2 lg:hidden">
+            {webApps.map((a) => (
+              <a
+                key={a.url}
+                href={a.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-white px-3 py-2 text-sm font-semibold text-ink hover:border-primary/50 hover:text-primary"
+              >
+                {a.name}
+                <ExternalLink className="size-3.5 text-muted" aria-hidden="true" />
+              </a>
+            ))}
           </div>
           {children}
         </main>
