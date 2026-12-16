@@ -57,6 +57,13 @@ export const consoleProducts: ConsoleProduct[] = [
     description: 'Self-identification at the entrances of protected premises.',
     logo: '/img/products/bodacop.svg',
   },
+  {
+    slug: 'etims-hub',
+    name: 'eTIMS Hub',
+    category: 'KRA',
+    description: 'etims.receipters.com: one KRA eTIMS connection for every Receipters product and business.',
+    logo: '/img/logo.svg',
+  },
 ];
 
 export function timeAgo(minutes: number | null): string {

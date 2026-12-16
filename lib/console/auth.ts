@@ -8,6 +8,8 @@ export const SESSION_COOKIE = 'rc_console';
 export const SESSION_HINT_COOKIE = 'rc_console_hint';
 const SESSION_SECONDS = 8 * 60 * 60;
 const LINK_SECONDS = 15 * 60;
+/** A ticket the console's server hands the eTIMS hub; the hub checks it back with /api/console/hub-ticket. */
+const HUB_SECONDS = 2 * 60;
 
 export function ownerEmails(): string[] {
   const extra = (process.env.CONSOLE_OWNER_EMAILS || '')
@@ -42,18 +44,18 @@ function safeEqual(a: string, b: string) {
   return x.length === y.length && timingSafeEqual(x, y);
 }
 
-/** Signed, expiring token for either an emailed sign-in link ("link") or a browser session ("session"). */
-export function createToken(kind: 'link' | 'session', email: string): string | null {
+/** Signed, expiring token for an emailed sign-in link ("link"), a browser session ("session") or the eTIMS hub ("hub"). */
+export function createToken(kind: 'link' | 'session' | 'hub', email: string): string | null {
   const key = secret();
   if (!key) return null;
-  const ttl = kind === 'link' ? LINK_SECONDS : SESSION_SECONDS;
+  const ttl = kind === 'link' ? LINK_SECONDS : kind === 'hub' ? HUB_SECONDS : SESSION_SECONDS;
   const now = Math.floor(Date.now() / 1000);
   const payload = b64(JSON.stringify({ e: email.toLowerCase(), x: now + ttl, i: now }));
   return `${payload}.${sign(kind, payload, key)}`;
 }
 
 export function readTokenFull(
-  kind: 'link' | 'session',
+  kind: 'link' | 'session' | 'hub',
   token: string | undefined
 ): { email: string; issuedAt: number } | null {
   const key = secret();
@@ -69,7 +71,7 @@ export function readTokenFull(
   }
 }
 
-export function readToken(kind: 'link' | 'session', token: string | undefined): string | null {
+export function readToken(kind: 'link' | 'session' | 'hub', token: string | undefined): string | null {
   return readTokenFull(kind, token)?.email ?? null;
 }
 

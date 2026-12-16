@@ -6,6 +6,7 @@ import { useParams } from 'next/navigation';
 import { ExternalLink, Pause, Play, Search, UserPlus, UserX, X } from 'lucide-react';
 import ProductLogo from '@/components/console/ProductLogo';
 import FursaPayOwner from '@/components/console/FursaPayOwner';
+import EtimsHub from '@/components/console/EtimsHub';
 import { useConsole } from '@/components/console/ConsoleProvider';
 import StatusBadge from '@/components/console/StatusBadge';
 import { consoleProducts, timeAgo, type AccountStatus, type AdminAccount } from '@/lib/console/data';
@@ -51,6 +52,19 @@ export default function ProductConsole() {
         <Link href="/console" className="mt-4 inline-block font-semibold text-primary underline underline-offset-4">
           Go to the console
         </Link>
+      </div>
+    );
+  }
+
+  if (product.slug === 'etims-hub') {
+    return (
+      <div>
+        <h1 className="flex items-center gap-4 font-serif text-3xl font-medium tracking-tight sm:text-4xl">
+          <ProductLogo product={product} size={52} />
+          {product.name}
+        </h1>
+        <p className="mb-6 mt-2 text-lg text-muted">{product.description}</p>
+        <EtimsHub />
       </div>
     );
   }
