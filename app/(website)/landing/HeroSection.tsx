@@ -20,8 +20,11 @@ export default function HeroSection() {
           <p className="mt-4 max-w-xl font-serif text-xl italic leading-snug text-white">
             {t("landing.hero.lead")}
           </p>
-          <dl className="mt-8 grid max-w-xl gap-4 border-l-2 border-white/25 pl-5 sm:grid-cols-3 sm:gap-6">
-            {[1, 2, 3].map((n) => (
+          <p className="mt-3 max-w-xl text-[0.95rem] leading-relaxed text-white/80">
+            {t("landing.hero.proof")}
+          </p>
+          <dl className="mt-8 grid max-w-xl gap-4 border-l-2 border-white/25 pl-5 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-5">
+            {[1, 2, 3, 4].map((n) => (
               <div key={n}>
                 <dt className="text-sm font-semibold text-white">{t(`landing.hero.point${n}Title`)}</dt>
                 <dd className="mt-1 text-sm leading-relaxed text-white/70">{t(`landing.hero.point${n}Text`)}</dd>
