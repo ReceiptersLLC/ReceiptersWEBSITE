@@ -5,6 +5,8 @@ import { useTranslation } from "react-i18next";
 import { LEARN_MORE_HREF } from "@/lib/siteLinks";
 import {
   ReceiptText,
+  PenLine,
+  KeyRound,
   Database,
   Smartphone,
   ChartLine,
@@ -15,10 +17,12 @@ import {
 } from "lucide-react";
 
 const modules = [
-  { key: "digitalReceipting", Icon: ReceiptText },
-  { key: "receiptStorage", Icon: Database },
-  { key: "receiptersApp", Icon: Smartphone },
-  { key: "dataAnalysis", Icon: ChartLine },
+  { key: "digitalReceipting", Icon: ReceiptText, href: LEARN_MORE_HREF },
+  { key: "eSignatures", Icon: PenLine, href: "https://sign.receipters.com" },
+  { key: "receiptStorage", Icon: Database, href: LEARN_MORE_HREF },
+  { key: "receiptersApp", Icon: Smartphone, href: LEARN_MORE_HREF },
+  { key: "dataAnalysis", Icon: ChartLine, href: LEARN_MORE_HREF },
+  { key: "secureSignIn", Icon: KeyRound, href: "https://pass.receipters.com" },
 ];
 
 const reasons = [
@@ -42,18 +46,21 @@ export function Modules() {
             </div>
           </div>
 
-          <div className="mt-12 grid border-l border-t border-line sm:grid-cols-2 lg:grid-cols-4">
-            {modules.map(({ key, Icon }) => (
+          <div className="mt-12 grid border-l border-t border-line sm:grid-cols-2 lg:grid-cols-3">
+            {modules.map(({ key, Icon, href }) => (
               <Link
                 key={key}
-                href={LEARN_MORE_HREF}
+                href={href}
                 className="group relative flex min-h-[11rem] flex-col border-b border-r border-line bg-white p-7 transition-all hover:z-10 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_20px_32px_-16px_rgba(14,20,51,0.18)]"
               >
                 <Icon className="size-7 text-primary" strokeWidth={1.5} aria-hidden="true" />
-                <h3 className="mt-8 text-lg font-semibold text-ink">
+                <h3 className="mt-6 text-lg font-semibold text-ink">
                   {t(`landing.features.${key}.title`)}
                 </h3>
-                <span className="mt-auto pt-6 text-sm font-semibold text-primary underline-offset-4 group-hover:underline">
+                <p className="mt-2 text-[15px] leading-relaxed text-muted">
+                  {t(`landing.features.${key}.description`)}
+                </p>
+                <span className="mt-auto pt-5 text-sm font-semibold text-primary underline-offset-4 group-hover:underline">
                   {t("learn More")}
                 </span>
               </Link>

@@ -214,7 +214,7 @@ export default function AccountPage() {
         {section === 'app' && (
           <section className={card} aria-labelledby="app-h">
             <h1 id="app-h" className="font-serif text-3xl font-medium tracking-tight text-ink">Get the Receipters app</h1>
-            <p className="mt-2 text-[15px] text-muted">Sign in to the app with the same email to keep your receipts on your phone.</p>
+            <p className="mt-2 text-[15px] text-muted">Sign in to the app with the same email to keep your receipts and documents on your phone.</p>
             <ul className="mt-6 grid gap-3 md:grid-cols-2">
               {[
                 'Receive digital receipts from shops that use Receipters.',
@@ -257,7 +257,7 @@ export default function AccountPage() {
                   <span className="flex items-center gap-1.5 text-xl font-semibold text-ink">
                     Read more <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                   </span>
-                  <span className="mt-1 block text-[15px] text-muted">Articles and news about digital receipts and Receipters.</span>
+                  <span className="mt-1 block text-[15px] text-muted">Articles and news about digital receipts, documents and Receipters.</span>
                 </span>
               </Link>
               <Link href="/about" className={`${card} group flex items-start gap-4 hover:border-primary md:col-span-2`}>
