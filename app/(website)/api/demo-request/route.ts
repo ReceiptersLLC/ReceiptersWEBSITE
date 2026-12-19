@@ -8,10 +8,12 @@ const OUTLETS = ['1', '2-5', '6-20', '20+'];
 // English service names for the sales email (the page shows them translated).
 const SERVICE_NAMES: Record<string, string> = {
   integration: 'POS integration',
+  esignSetup: 'E-signature setup',
   onboarding: 'Onboarding and implementation',
   developer: 'Developer and API support',
   analytics: 'Analytics and reporting',
-  individualHistory: 'Individual historical receipts',
+  documentDigitisation: 'Document digitisation and filing',
+  individualHistory: 'Individual historical receipts and documents',
   merchantHistory: 'Merchant historical receipts',
 };
 const LIMITS = { fullName: 120, businessName: 160, email: 200, phone: 40, message: 2000 };

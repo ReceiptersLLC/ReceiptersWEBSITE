@@ -5,7 +5,7 @@ import { serviceRequestHref } from "@/lib/siteLinks";
 import { useTranslation } from "react-i18next";
 import { Check } from "lucide-react";
 
-const services = ["integration", "onboarding", "developer", "analytics", "individualHistory", "merchantHistory"];
+const services = ["integration", "esignSetup", "onboarding", "developer", "analytics", "documentDigitisation", "individualHistory", "merchantHistory"];
 
 export default function ServicesTeaser() {
   const { t } = useTranslation("common");
