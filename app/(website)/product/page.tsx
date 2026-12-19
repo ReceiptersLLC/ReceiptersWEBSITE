@@ -78,7 +78,7 @@ export default function Page() {
           <div className="lg:col-span-5">
             <p className="text-[15px] leading-relaxed text-white/70">{t('product.hero.description1')}</p>
             <ul className="mt-5 list-none space-y-3 border-t border-white/15 p-0 pt-5">
-              {['bullet1', 'bullet2', 'bullet3', 'bullet4'].map((key) => (
+              {['bullet1', 'bullet5', 'bullet2', 'bullet3', 'bullet4'].map((key) => (
                 <li key={key} className="flex gap-3 text-[15px] leading-relaxed text-white/85">
                   <Check className="mt-1 size-4 shrink-0 text-[#7BE0B5]" strokeWidth={2.5} aria-hidden="true" />
                   <span>{t(`product.hero.${key}`)}</span>
@@ -190,8 +190,9 @@ export default function Page() {
           <ol className="m-0 list-none border-t border-line p-0 lg:col-span-7">
             {[
               t('product.closing.step1'),
+              t('product.closing.step5'),
               t('product.closing.step2'),
-              `Roll out the ${t('landing.features.receiptersApp.title')} to put receipts in the hands of staff and customers.`,
+              t('product.closing.step3'),
               t('product.closing.step4'),
             ].map((text, index) => (
               <li key={index} className="flex gap-5 border-b border-line py-5">

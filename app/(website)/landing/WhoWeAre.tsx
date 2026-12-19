@@ -13,10 +13,10 @@ export default function CTASection() {
     <div className="px-4 sm:px-6 lg:px-8 py-20 sm:py-24 lg:py-32 bg-gray-950 text-white">
       <div className="max-w-4xl mx-auto text-center">
         <h2 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-extrabold mb-6 leading-tight">
-          {t("landing.cta.title", "Ready to Go Paperless with Digital Receipts?")}
+          {t("landing.cta.title", "Ready to go paperless with receipts and documents?")}
         </h2>
         <p className="text-base sm:text-lg lg:text-xl max-w-2xl mx-auto mb-10 text-gray-400">
-          {t("landing.cta.description", "Join hundreds of businesses and customers who rely on Receipters for their digital receipt management. Try Receipters today and see how effortless paperless transactions can be.")}
+          {t("landing.cta.description", "Join the businesses and customers who rely on Receipters for their receipts and important documents. Try Receipters today and see how easy paperless can be.")}
         </p>
         <Button
           variant="custom"
