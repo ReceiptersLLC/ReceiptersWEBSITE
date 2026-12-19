@@ -11,6 +11,7 @@ export default function ProductFamily() {
   const { region } = useRegion();
   const shown = productsFor(region);
   if (shown.length === 0) return null;
+  const ctaKey = (p: (typeof shown)[number]) => (p.openSite ? "productFamily.visit" : "demo.cta");
 
   return (
     <section className="border-y border-line bg-mist">
@@ -37,9 +38,9 @@ export default function ProductFamily() {
                 <Link
                   href={productHref(product)}
                   className="inline-flex items-center gap-1 text-sm font-semibold text-primary underline-offset-4 after:absolute after:inset-0 hover:underline"
-                  aria-label={`${t(product.openSite ? "productFamily.visit" : "demo.cta")}: ${product.name}`}
+                  aria-label={`${t(ctaKey(product))}: ${product.name}`}
                 >
-                  {t(product.openSite ? "productFamily.visit" : "demo.cta")}
+                  {t(ctaKey(product))}
                   <ArrowRight size={14} aria-hidden="true" />
                 </Link>
               </div>

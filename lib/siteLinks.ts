@@ -37,6 +37,22 @@ export const products: ProductLink[] = [
     descriptionKey: "productFamily.shahidibox.description",
   },
   {
+    slug: "sign",
+    name: "ReceiptersSIGN",
+    categoryKey: "productFamily.category.esign", regions: ["ke"],
+    href: "https://sign.receipters.com",
+    descriptionKey: "productFamily.sign.description",
+    openSite: true,
+  },
+  {
+    slug: "pass",
+    name: "ReceiptersPASS",
+    categoryKey: "productFamily.category.signin", regions: ["ke"],
+    href: "https://pass.receipters.com",
+    descriptionKey: "productFamily.pass.description",
+    openSite: true,
+  },
+  {
     slug: "stateproof",
     name: "StateProof",
     categoryKey: "productFamily.category.salesTax",
