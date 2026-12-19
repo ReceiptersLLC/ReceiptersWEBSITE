@@ -14,12 +14,15 @@ import type {Metadata} from "next";
 
 export const metadata: Metadata = {
   title: {
-    default: "Receipters - Digital Receipt Management Solutions",
+    default: "Receipters - Digital Receipts and Important Documents",
     template: "%s | Receipters"
   },
-  description: "Transform your business with Receipters' secure, eco-friendly digital receipt solutions. Integrated POS systems for instant customer delivery, cloud storage, and paperless transactions. Join hundreds of businesses going digital.",
+  description: "Issue tax-compliant digital receipts, get contracts and forms signed online, and keep every receipt and important document safe in one searchable vault.",
   keywords: [
     "digital receipts",
+    "important documents",
+    "e-signatures",
+    "document vault",
     "paperless receipts",
     "POS integration",
     "receipt management",
@@ -49,21 +52,21 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://www.receipters.com",
     siteName: "Receipters",
-    title: "Receipters - Digital Receipt Management Solutions",
-    description: "Transform your business with secure, eco-friendly digital receipt solutions. Integrated POS systems for instant delivery and paperless transactions.",
+    title: "Receipters - Digital Receipts and Important Documents",
+    description: "Issue tax-compliant digital receipts, get contracts and forms signed online, and keep every receipt and important document safe in one searchable vault.",
     images: [
       {
         url: "/img/logo_full_w.svg",
         width: 1200,
         height: 630,
-        alt: "Receipters - Digital Receipt Solutions",
+        alt: "Receipters - Digital Receipts and Important Documents",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Receipters - Digital Receipt Management Solutions",
-    description: "Transform your business with secure, eco-friendly digital receipt solutions. Join hundreds of businesses going paperless.",
+    title: "Receipters - Digital Receipts and Important Documents",
+    description: "Issue tax-compliant digital receipts, get contracts and forms signed online, and keep every receipt and important document safe in one searchable vault.",
     images: ["/img/logo_full_w.svg"],
     creator: "@receipters",
   },

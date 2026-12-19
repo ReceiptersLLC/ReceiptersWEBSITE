@@ -8,10 +8,13 @@ import CallToAction from "@/app/(website)/landing/CallToAction";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Receipters - Instant Digital Receipts, Zero Paper Waste",
-  description: "Transform your business with Receipters' secure, eco-friendly digital receipt solutions. Integrated POS systems for instant customer delivery, cloud storage, and paperless transactions. Join hundreds of businesses going digital today.",
+  title: "Receipters - Digital Receipts and Important Documents",
+  description: "Issue tax-compliant digital receipts, get contracts and forms signed online, and keep every receipt and important document safe in one searchable vault.",
   keywords: [
     "digital receipts",
+    "important documents",
+    "e-signatures",
+    "document vault",
     "paperless receipts",
     "POS integration",
     "instant receipt delivery",
@@ -20,8 +23,8 @@ export const metadata: Metadata = {
     "sustainable business practices"
   ],
   openGraph: {
-    title: "Receipters - Instant Digital Receipts, Zero Paper Waste",
-    description: "Transform your business with secure, eco-friendly digital receipt solutions. Join hundreds of businesses going paperless.",
+    title: "Receipters - Digital Receipts and Important Documents",
+    description: "Issue tax-compliant digital receipts, get contracts and forms signed online, and keep every receipt and important document safe in one searchable vault.",
     url: "https://www.receipters.com",
     type: "website",
     images: [
@@ -29,14 +32,14 @@ export const metadata: Metadata = {
         url: "/img/logo_full_w.svg",
         width: 1200,
         height: 630,
-        alt: "Receipters - Digital Receipt Solutions",
+        alt: "Receipters - Digital Receipts and Important Documents",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Receipters - Instant Digital Receipts, Zero Paper Waste",
-    description: "Transform your business with secure, eco-friendly digital receipt solutions. Join hundreds of businesses going paperless.",
+    title: "Receipters - Digital Receipts and Important Documents",
+    description: "Issue tax-compliant digital receipts, get contracts and forms signed online, and keep every receipt and important document safe in one searchable vault.",
   },
 };
 
