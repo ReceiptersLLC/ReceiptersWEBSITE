@@ -81,9 +81,11 @@ export const LEARN_MORE_HREF = "/login";
 
 export const services = [
   { slug: "integration", titleKey: "services.integration.title" },
+  { slug: "esignSetup", titleKey: "services.esignSetup.title" },
   { slug: "onboarding", titleKey: "services.onboarding.title" },
   { slug: "developer", titleKey: "services.developer.title" },
   { slug: "analytics", titleKey: "services.analytics.title" },
+  { slug: "documentDigitisation", titleKey: "services.documentDigitisation.title" },
   { slug: "individualHistory", titleKey: "services.individualHistory.title" },
   { slug: "merchantHistory", titleKey: "services.merchantHistory.title" },
 ];

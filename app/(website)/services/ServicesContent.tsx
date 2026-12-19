@@ -2,14 +2,16 @@
 
 import Link from "next/link";
 import { useTranslation } from "react-i18next";
-import { Cable, Rocket, Code2, ChartLine, UserRound, ArchiveRestore, Check, ArrowRight } from "lucide-react";
+import { Cable, FilePen, ScanLine, Rocket, Code2, ChartLine, UserRound, ArchiveRestore, Check, ArrowRight } from "lucide-react";
 import { serviceRequestHref } from "@/lib/siteLinks";
 
 const services = [
   { key: "integration", Icon: Cable },
+  { key: "esignSetup", Icon: FilePen },
   { key: "onboarding", Icon: Rocket },
   { key: "developer", Icon: Code2 },
   { key: "analytics", Icon: ChartLine },
+  { key: "documentDigitisation", Icon: ScanLine },
   { key: "individualHistory", Icon: UserRound },
   { key: "merchantHistory", Icon: ArchiveRestore },
 ];
